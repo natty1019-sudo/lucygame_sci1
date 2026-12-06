@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>自然魔法消消樂</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="自然消消樂">
+<meta name="theme-color" content="#fdf6ff">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#4a3b5c;background:#fdf6ff;overscroll-behavior:none}
+body{background:radial-gradient(circle at 20% 10%,#ffe6f4 0,transparent 40%),radial-gradient(circle at 90% 30%,#e3f2ff 0,transparent 45%),radial-gradient(circle at 30% 90%,#eafbe0 0,transparent 45%),#fdf6ff;background-attachment:fixed}
+#app{max-width:520px;margin:0 auto;min-height:100%;padding:10px 12px 30px;position:relative}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+svg{display:block;width:100%;height:100%}
+.btn{background:#fff;border:2.5px solid #4a3b5c;border-radius:16px;padding:10px 16px;font-size:17px;font-weight:800;box-shadow:0 4px 0 #4a3b5c;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4a3b5c}
+.btn.pk{background:#ff9bc8}.btn.gr{background:#9fe08a}.btn.yl{background:#ffe14a}.btn.bl{background:#9fd3ff}.btn.pp{background:#d6b8f5}
+.btn.sm{font-size:14px;padding:6px 10px;border-radius:12px;box-shadow:0 3px 0 #4a3b5c}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.card{background:#fff;border:2.5px solid #4a3b5c;border-radius:20px;padding:14px;box-shadow:0 5px 0 rgba(74,59,92,.25)}
+.row{display:flex;gap:8px;align-items:center}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.top h2{flex:1;margin:0;font-size:21px;text-align:center}
+.ib{width:42px;height:42px;padding:7px;background:#fff;border:2.5px solid #4a3b5c;border-radius:14px;box-shadow:0 3px 0 #4a3b5c;flex:none}
+.title{text-align:center;margin:8px 0 4px}
+.title h1{margin:0;font-size:32px;letter-spacing:2px;color:#7f4aa3;text-shadow:3px 3px 0 #ffd6ec,-1px -1px 0 #fff}
+.title p{margin:4px 0 0;font-weight:700;color:#9b7fb5}
+.guide{width:150px;margin:6px auto}
+.homebtns{display:grid;gap:12px;margin-top:10px}
+.homebtns .btn{display:flex;align-items:center;gap:12px;font-size:20px;padding:12px 16px}
+.homebtns .btn i{width:40px;height:40px;flex:none}
+.sparkle{position:absolute;pointer-events:none;font-size:0}
+/* 地圖 */
+.isl{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px;cursor:pointer}
+.isl .pic{width:120px;flex:none}
+.isl .gd{width:54px;flex:none}
+.isl b{font-size:20px}
+.isl small{display:block;font-weight:700;color:#8a7a9c;font-size:13px}
+.prog{height:12px;background:#f0e8f6;border:2px solid #4a3b5c;border-radius:10px;overflow:hidden;margin-top:5px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ff9bc8,#ffd23e)}
+/* 島嶼關卡 */
+.tiers{display:flex;gap:6px;margin-bottom:10px}
+.tiers button{flex:1;padding:8px 4px;border:2.5px solid #4a3b5c;border-radius:14px;background:#fff;font-weight:800;font-size:16px}
+.tiers button.on{background:#ffe14a}
+.tiers button.lz{opacity:.45}
+.act{margin-bottom:12px}
+.act h3{margin:0 0 8px;font-size:16px}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv{position:relative;aspect-ratio:1;border:2.5px solid #4a3b5c;border-radius:22px;background:#fff;font-size:28px;font-weight:900;box-shadow:0 4px 0 #4a3b5c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lv .st{display:flex;gap:2px;width:66%;margin-top:2px}
+.lv .st i{flex:1;aspect-ratio:1}
+.lv.lz{background:#eee6f3;box-shadow:none}
+.lv.lz .lk{width:44%}
+.lv.boss{background:#ffeef7}
+.lv.cur{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+/* 遊戲 */
+.hud{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.mv{width:74px;flex:none;text-align:center;border-radius:18px;padding:4px}
+.mv b{display:block;font-size:30px;line-height:1.1}
+.mv small{font-weight:800;font-size:12px}
+.mv.low b{color:#e0435a;animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.goals{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;border-radius:18px;padding:6px}
+.gl{display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:15px;min-width:46px}
+.gl i{width:34px;height:34px}
+.gl.done{color:#3f8a3a}
+.fogi{width:34px;height:34px;border-radius:9px;background:radial-gradient(circle at 30% 35%,#fff 0 18%,transparent 19%),radial-gradient(circle at 68% 62%,#fff 0 20%,transparent 21%),#a996c4;border:2px solid #4a3b5c}
+#board{position:relative;margin:0 auto;border:3px solid #4a3b5c;border-radius:20px;background:#fff9fd;touch-action:none;overflow:hidden;box-shadow:0 6px 0 rgba(74,59,92,.25)}
+.cellbg{position:absolute;border-radius:10px}
+.cellbg{background:rgba(255,255,255,.45)}
+.fg{position:absolute;border-radius:12px;pointer-events:none;z-index:3;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s}
+.fg.f1{opacity:1;transform:none;background:radial-gradient(circle at 28% 32%,rgba(255,255,255,.85) 0 18%,transparent 19%),radial-gradient(circle at 62% 26%,rgba(255,255,255,.75) 0 15%,transparent 16%),radial-gradient(circle at 72% 68%,rgba(255,255,255,.7) 0 20%,transparent 21%),radial-gradient(circle at 34% 74%,rgba(255,255,255,.6) 0 14%,transparent 15%),rgba(140,118,170,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.tile{position:absolute;left:0;top:0;transition:transform .2s cubic-bezier(.3,1.3,.6,1),opacity .2s;will-change:transform;padding:3px}
+.tile .in{width:100%;height:100%;border-radius:12px;position:relative;transition:transform .2s;box-shadow:inset 0 -3px 0 rgba(74,59,92,.12),0 0 0 1.5px rgba(74,59,92,.18)}
+.tile .in>svg{position:absolute;inset:6%;width:88%;height:88%}
+.tile.sel .in{transform:scale(1.14);box-shadow:0 0 0 3px #ff6fb0}
+.tile.pop .in{transform:scale(0) rotate(40deg);opacity:0;transition:transform .22s ease-in,opacity .22s}
+.tile.drop{transition:transform .32s cubic-bezier(.35,1.4,.6,1)}
+.sp-h .in::after,.sp-v .in::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none}
+.sp-h .in::after{background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.75) 7px 10px);box-shadow:inset 0 0 0 3px #ff6fb0}
+.sp-v .in::after{background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.75) 7px 10px);box-shadow:inset 0 0 0 3px #ff6fb0}
+.sp-b .in{box-shadow:inset 0 0 0 3px #ff8a3a,0 0 10px 3px #ffd23e;animation:glow 1s infinite alternate}
+@keyframes glow{to{box-shadow:inset 0 0 0 3px #ff8a3a,0 0 4px 1px #ffd23e}}
+.sp-r .in{background:conic-gradient(#ff8fb0,#ffd23e,#7cd36a,#8fd3f5,#b28cff,#ff8fb0)!important;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qb{position:absolute;right:-2px;top:-2px;width:46%;height:46%;animation:qb .8s infinite alternate;z-index:2}
+@keyframes qb{to{transform:scale(1.15) rotate(10deg)}}
+.tile.hint .in{animation:wig .5s 3}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.flash{position:absolute;background:rgba(255,255,255,.9);box-shadow:0 0 16px 6px #ffe14a;border-radius:10px;pointer-events:none;animation:fl .35s forwards;z-index:5}
+@keyframes fl{to{opacity:0;transform:scale(1.2)}}
+.boom{position:absolute;border-radius:50%;border:5px solid #ffd23e;pointer-events:none;animation:bm .4s forwards;z-index:5}
+@keyframes bm{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+.praise{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:34px;font-weight:900;color:#ff6fb0;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff;pointer-events:none;animation:pr 1s forwards;z-index:6}
+@keyframes pr{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tool{position:relative;width:56px;height:56px;padding:6px;background:#fff;border:2.5px solid #4a3b5c;border-radius:16px;box-shadow:0 3px 0 #4a3b5c}
+.tool.on{background:#ffe14a;transform:translateY(-4px)}
+.tool em{position:absolute;right:-6px;bottom:-6px;background:#ff6fb0;color:#fff;font-style:normal;font-weight:900;font-size:12px;border:2px solid #4a3b5c;border-radius:10px;padding:0 5px}
+.tip{text-align:center;font-weight:800;color:#7f4aa3;min-height:22px;margin-top:8px;font-size:15px}
+/* 視窗 */
+.ov{position:fixed;inset:0;background:rgba(60,40,80,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fi .2s}
+@keyframes fi{from{opacity:0}}
+.box{background:#fff;border:3px solid #4a3b5c;border-radius:24px;padding:20px 18px;width:100%;max-width:440px;text-align:center;animation:zi .25s cubic-bezier(.3,1.4,.6,1)}
+@keyframes zi{from{transform:scale(.8)}}
+.box h2{margin:0 0 8px;font-size:23px}
+.box p{font-size:17px;line-height:1.6;margin:8px 0}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.ov{overflow-y:auto}
+.ov .box{max-height:calc(100dvh - 32px);overflow-y:auto}
+.ov .box>.btns{position:sticky;bottom:-20px;margin-bottom:-20px;padding:10px 0 20px;background:inherit}
+.fact{background:#fffbe6;border:2.5px dashed #e0b84a;border-radius:16px;padding:10px 12px;text-align:left;font-size:16px;line-height:1.6;font-weight:700;margin:10px 0}
+.fact b{color:#b07a00}
+.qbox .qq{font-size:20px;font-weight:900;line-height:1.5;margin:6px 0 12px;text-align:left}
+.opts{display:grid;gap:9px}
+.opt{border:2.5px solid #4a3b5c;border-radius:14px;padding:11px;font-size:18px;font-weight:800;background:#f7f1fc;text-align:left}
+.opt.ok{background:#c8f0b8}.opt.no{background:#ffc9d4}.opt.gone{opacity:.25;pointer-events:none}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{text-align:center;font-size:22px}
+.exp{background:#eef8ff;border-radius:14px;padding:10px;margin-top:10px;font-weight:700;text-align:left;line-height:1.6}
+.stars{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.stars i{width:52px;height:52px}
+.stars i.on{animation:sp .5s backwards}
+.stars i:nth-child(2){animation-delay:.2s}.stars i:nth-child(3){animation-delay:.4s}
+@keyframes sp{from{transform:scale(0) rotate(-90deg)}}
+.loot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.loot div{width:72px;font-size:13px;font-weight:800}
+.loot i{display:block;width:54px;height:54px;margin:0 auto;background:#fff7e0;border:2px solid #4a3b5c;border-radius:14px;padding:5px}
+/* 合成 */
+.mats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mat{position:relative;background:#fff;border:2.5px solid #4a3b5c;border-radius:14px;padding:5px 3px 3px;font-size:11px;font-weight:800;text-align:center}
+.mat i{display:block;width:38px;height:38px;margin:0 auto}
+.mat em{position:absolute;right:-5px;top:-7px;background:#7f4aa3;color:#fff;font-style:normal;font-size:12px;border-radius:9px;padding:0 5px;border:2px solid #4a3b5c}
+.mat.zero{opacity:.35}
+.pot{position:relative;margin:14px auto 6px;width:230px}
+.slots{display:flex;gap:10px;justify-content:center;margin-bottom:-8px;position:relative;z-index:2}
+.slot{width:60px;height:60px;border:2.5px dashed #4a3b5c;border-radius:16px;background:#fff;padding:6px}
+.slot.full{border-style:solid;background:#fff7e0}
+.potimg{width:150px;margin:0 auto}
+.potimg.go{animation:shake .5s 2}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.recipes{display:grid;gap:8px}
+.rc{display:flex;align-items:center;gap:8px;padding:8px;border:2.5px solid #4a3b5c;border-radius:16px;background:#fff;text-align:left}
+.rc .ti{width:48px;height:48px;flex:none;background:#f4ecfb;border-radius:12px;padding:4px}
+.rc .rm{display:flex;gap:2px;align-items:center;font-weight:900}
+.rc .rm i{width:26px;height:26px}
+.rc .txt{flex:1;font-size:13px;font-weight:700;line-height:1.4}
+.rc .txt b{font-size:16px}
+.rc.unk .ti{filter:brightness(0) opacity(.25)}
+.sec{margin:16px 0 8px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:6px}
+.sec i{width:28px;height:28px}
+.kb .act{background:#fff;border:2.5px solid #4a3b5c;border-radius:16px;padding:10px}
+.kb li{margin:4px 0;line-height:1.6;font-weight:700}
+.kb .lk2{color:#a898b8}
+.miss{background:#fff0f4;border-radius:12px;padding:8px;margin:6px 0;font-weight:700;text-align:left;line-height:1.5}
+.tut .pic{display:flex;gap:4px;justify-content:center;margin:8px 0}
+.tut .pic i{width:44px;height:44px;border-radius:10px;padding:3px;display:block;position:relative}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e0d4ec}.dots i.on{background:#7f4aa3}
+textarea{width:100%;font-size:13px;border:2px solid #4a3b5c;border-radius:12px;padding:8px}
+
+.guide{cursor:pointer}
+.petname{text-align:center;font-size:22px;font-weight:900;color:#7f4aa3;cursor:pointer;margin-top:-4px}
+.petname small{display:block;font-size:12px;color:#a898b8}
+.pets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pet{border:2.5px solid #4a3b5c;border-radius:20px;padding:8px;box-shadow:0 4px 0 #4a3b5c;display:flex;flex-direction:column;align-items:center}
+.pet i{width:96px;height:96px;display:block}
+.pet b{font-size:16px}.pet small{font-size:12px;font-weight:700;color:#6a5a7c;line-height:1.4}
+.pet.on{outline:4px solid #ff6fb0;transform:translateY(-3px)}
+
+.how{text-align:center}
+.steps{display:flex;gap:6px;margin-top:8px}
+.steps div{flex:1;font-size:13px;font-weight:800;line-height:1.3}
+.steps i{display:block;width:40px;height:40px;margin:0 auto 4px}
+.mat span{display:block;font-size:10px;color:#8a7a9c;font-weight:700}
+.preview{text-align:center;font-weight:800;color:#7f4aa3;min-height:44px;line-height:1.5;padding:0 6px}
+.preview span{display:block}
+.rc2{border:2.5px solid #4a3b5c;border-radius:16px;background:#fff;padding:10px;text-align:left}
+.rh{display:flex;gap:8px;align-items:center}
+.rh .ti{width:52px;height:52px;flex:none;background:#fff7e0;border-radius:12px;padding:4px;border:2px solid #4a3b5c}
+.rh .txt{font-size:14px;font-weight:700;line-height:1.45}.rh .txt b{font-size:17px}
+.tag{display:inline-block;font-size:11px;background:#ffe14a;border-radius:8px;padding:0 6px;margin-left:6px;font-weight:800;vertical-align:2px}
+.tag.own{background:#c8f0b8}
+.rm2{display:flex;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap}
+.rm2 .btn{margin-left:auto}
+.mi{display:flex;flex-direction:column;align-items:center;width:78px;text-align:center;border-radius:12px;padding:4px 2px}
+.mi i{width:34px;height:34px;display:block}.mi b{font-size:12px}.mi small{font-size:10.5px;font-weight:800;line-height:1.3}
+.mi.en{background:#e7f8de}.mi.en small{color:#3f8a3a}
+.mi.no{background:#fff0f4}.mi.no small{color:#d0405a}
+.plus{font-weight:900;font-size:18px}
+.preview span.row{display:flex;gap:6px}
+</style></head><body><div id="app"></div><script>
+/* ===== 康軒三上自然 題庫與知識卡 ===== */
+// 題目格式：[題目, [選項...], 正確索引, 解說]；是非題選項為 ['對','錯']
+const TF=['對','錯'];
+const ISLANDS=[
+ {id:'plant',name:'植物島',unit:'第一單元 多采多姿的植物',color:'#7cc46a',dark:'#3f8a3a',bg:'#e9f7df',
+  mats:['dew','seed'],guard:'葉葉精靈',
+  acts:[
+   {name:'植物是什麼',facts:[
+     '生物會生長、會繁殖，也會死亡；石頭、水、空氣是非生物。',
+     '動物大多會移動去找食物；植物大多不會移動，可以自己製造養分。',
+     '大部分植物的身體可以分成根、莖、葉、花、果實和種子。',
+     '觀察植物可以用眼睛看、用手摸、用鼻子聞，但不能隨便摘或放進嘴巴。'],
+    q:[
+     ['下面哪一個是生物？',['石頭','小草','鉛筆','雲'],1,'小草會生長、會繁殖，所以是生物。'],
+     ['下面哪一個是非生物？',['蝴蝶','榕樹','溪水','蚯蚓'],2,'溪水不會生長，也不會繁殖，是非生物。'],
+     ['生物和非生物最大的不同是什麼？',['顏色不同','生物會生長和繁殖','大小不同','生物都會飛'],1,'生物會生長、繁殖，也會死亡；非生物不會。'],
+     ['植物大多可以自己製造養分。',TF,0,'植物的葉子可以利用陽光製造養分，動物就不行。'],
+     ['大部分的植物會自己走來走去找食物。',TF,1,'植物大多固定在一個地方生長，會移動找食物的是動物。'],
+     ['下面哪一個不是植物身體的部位？',['根','莖','翅膀','種子'],2,'植物的身體有根、莖、葉、花、果實和種子；翅膀是動物才有的。'],
+     ['植物的身體大多可以分成幾個部分？',['三個','四個','六個','十個'],2,'根、莖、葉、花、果實、種子，一共六個部分。'],
+     ['觀察校園植物時，哪一個做法不正確？',['用放大鏡看葉子','輕輕摸樹皮','把不認識的果實放進嘴裡嚐','用鼻子聞花香'],2,'不認識的植物可能有毒，不可以隨便吃。'],
+     ['蚯蚓是動物還是植物？',['動物','植物','非生物','都不是'],0,'蚯蚓會在土裡爬來爬去、吃東西，是動物。'],
+     ['香菇和木耳也是生物。',TF,0,'香菇、木耳會生長和繁殖，所以是生物。'],
+     ['小狗長大了，這是生物的哪一個特徵？',['會生長','會溶解','會生鏽','會反光'],0,'小狗從小長到大，表示生物會生長。'],
+     ['機器人會動，所以機器人是生物。',TF,1,'機器人雖然會動，但不會自己生長和繁殖，是非生物。'],
+     ['下面哪一組全部都是植物？',['榕樹、小草、玫瑰','小鳥、小草、石頭','蝴蝶、蜜蜂、螞蟻','雲、風、雨'],0,'榕樹、小草、玫瑰都是植物。'],
+     ['記錄植物時，最好寫下什麼？',['植物的樣子和觀察日期','只寫好不好看','同學的名字','今天的午餐'],0,'記下樣子、位置和日期，之後才能比較變化。']
+    ]},
+   {name:'植物如何獲取陽光和水',facts:[
+     '葉子可以利用陽光製造養分；葉子有不同的形狀、葉緣和葉脈。',
+     '葉子在莖上的排列有互生、對生、輪生，能減少互相遮住，接受更多陽光。',
+     '莖可以支持植物，也能輸送水分和養分；有直立莖、攀爬的莖、在地上爬的匍匐莖。',
+     '根可以吸收水分，也能把植物固定在土裡；分成軸根和鬚根。',
+     '有些植物的根或莖會儲存養分：地瓜和蘿蔔是根，馬鈴薯和芋頭是莖。'],
+    q:[
+     ['植物用哪一個部位吸收土裡的水分？',['花','根','果實','葉'],1,'根會吸收土壤裡的水分，還能固定植物。'],
+     ['葉子最主要的功能是什麼？',['製造養分','吸引蜜蜂','長出種子','固定植物'],0,'葉子能利用陽光製造植物需要的養分。'],
+     ['莖的功能是支持植物，並且輸送水分和養分。',TF,0,'莖像植物的柱子和水管，可以支持植物、運送水分和養分。'],
+     ['一個節上只長一片葉子，而且左右交錯，這叫做什麼？',['對生','互生','輪生','叢生'],1,'每個節只長一片葉，交錯排列叫互生。'],
+     ['一個節上長出兩片面對面的葉子，叫做什麼？',['互生','對生','輪生','單生'],1,'兩片葉子面對面長在同一個節上，叫對生。'],
+     ['一個節上長出三片以上的葉子，叫做什麼？',['互生','對生','輪生','匍匐'],2,'三片或更多葉子圍成一圈，叫輪生。'],
+     ['葉子在莖上錯開排列，有什麼好處？',['比較好看','可以接受更多陽光','可以飛起來','比較好摘'],1,'葉子錯開比較不會互相遮住，可以照到更多陽光。'],
+     ['地瓜的莖在地上爬著長，這種莖叫做什麼？',['直立莖','匍匐莖','攀爬莖','塊莖'],1,'在地面上爬著生長的莖叫匍匐莖，例如地瓜、草莓。'],
+     ['牽牛花的莖會纏繞在別的東西上往上長。',TF,0,'牽牛花的莖比較軟，會纏繞支架往上爬，去接受陽光。'],
+     ['我們吃的地瓜，是植物的哪一個部位？',['莖','根','果實','葉'],1,'地瓜是儲存養分的根，馬鈴薯才是莖。'],
+     ['我們吃的馬鈴薯，是植物的哪一個部位？',['根','莖','花','種子'],1,'馬鈴薯是長在土裡、儲存養分的莖。'],
+     ['稻子和玉米的根，很多條差不多粗細，這種根叫做什麼？',['軸根','鬚根','氣根','塊根'],1,'很多細根長得差不多，像鬍鬚一樣，叫鬚根。'],
+     ['有一條明顯又粗的主根，旁邊長出細根，叫做什麼？',['鬚根','軸根','匍匐根','網根'],1,'有一條明顯主根的叫軸根，例如蘿蔔。'],
+     ['葉子上一條一條的紋路叫做什麼？',['葉緣','葉脈','葉柄','葉尖'],1,'葉子上的紋路是葉脈，可以輸送水分和養分。'],
+     ['葉子的邊緣叫葉緣，有的平平滑滑，有的像鋸子一樣。',TF,0,'葉緣有平滑的，也有鋸齒狀的，可以幫忙分辨植物。'],
+     ['把植物放在沒有陽光的櫃子裡很久，會怎麼樣？',['長得更好','會變得虛弱','開更多花','沒有影響'],1,'植物需要陽光製造養分，沒有陽光會漸漸變黃、變弱。']
+    ]},
+   {name:'花、果實和種子的功能',facts:[
+     '花可以吸引昆蟲來幫忙傳播花粉，幫助植物繁殖。',
+     '花授粉以後會長成果實，果實裡面有種子。',
+     '種子會靠風、水、動物或彈射的方式傳播到遠方。',
+     '植物可以當食物、做衣服（棉花）、做家具（木材），也能美化環境。'],
+    q:[
+     ['花對植物最重要的功能是什麼？',['繁殖後代','吸收水分','支持植物','儲存養分'],0,'花能吸引昆蟲幫忙授粉，之後長出果實和種子來繁殖。'],
+     ['果實裡面通常有什麼？',['根','種子','葉子','石頭'],1,'果實裡面包著種子，種子可以長成新的植物。'],
+     ['蒲公英的種子有白色的毛，主要靠什麼傳播？',['風','水','彈射','螞蟻'],0,'蒲公英的種子有冠毛，像小降落傘被風吹走。'],
+     ['鬼針草的種子會黏在衣服上，是靠什麼傳播？',['風','水','動物或人','彈射'],2,'鬼針草的種子有小刺，會黏在動物的毛或人的衣服上被帶走。'],
+     ['椰子的果實可以浮在水上，是靠什麼傳播？',['風','水','動物','彈射'],1,'椰子果實很輕又有纖維，可以漂在海上漂到遠方。'],
+     ['豆莢乾了會裂開，把種子彈出去，這是靠什麼傳播？',['風','水','彈射','動物'],2,'有些果實成熟後會裂開，把種子彈得遠遠的。'],
+     ['小鳥吃了果實，種子跟著糞便排出來，也是一種傳播方式。',TF,0,'這是靠動物傳播種子。'],
+     ['花有鮮豔的顏色和香味，可以吸引什麼？',['昆蟲','石頭','雲','魚'],0,'蜜蜂、蝴蝶被吸引來，會幫忙傳播花粉。'],
+     ['種子為什麼要傳播到遠一點的地方？',['讓新植物有足夠空間和陽光生長','因為種子不喜歡媽媽','為了變顏色','沒有原因'],0,'離開母株才不會搶陽光和水，新植物比較容易長大。'],
+     ['我們穿的棉質衣服，是用哪一種植物做的？',['棉花','竹子','稻子','玫瑰'],0,'棉花的果實裡有白白的棉絮，可以做成布。'],
+     ['下面哪一個是植物的果實？',['紅蘿蔔','蘋果','馬鈴薯','高麗菜'],1,'蘋果是果實；紅蘿蔔是根，馬鈴薯是莖，高麗菜是葉。'],
+     ['所有植物都一定會開出大朵又鮮豔的花。',TF,1,'有些植物的花很小、顏色不明顯，例如稻子；蕨類甚至不開花。'],
+     ['我們吃的米，是稻子的哪一個部位？',['根','葉','種子','莖'],2,'米是稻子的種子。'],
+     ['桌椅常用的木頭，主要來自植物的哪個部位？',['莖','花','葉','根毛'],0,'樹木粗大的莖（樹幹）可以做成木材。']
+    ]}
+  ]},
+ {id:'force',name:'力量島',unit:'第二單元 生活中的力',color:'#f08a5d',dark:'#b5532a',bg:'#fdeee4',
+  mats:['magnet','spring'],guard:'磁磁精靈',
+  acts:[
+   {name:'力的現象有哪些',facts:[
+     '推和拉都是用力；力可以讓東西改變形狀，例如捏黏土。',
+     '力可以讓東西開始移動、停下來、改變方向或改變快慢。',
+     '力有大小、方向和作用點，可以用箭頭表示。',
+     '箭頭越長表示力越大，箭頭指的方向就是力的方向，箭頭的起點是作用點。'],
+    q:[
+     ['用手捏黏土，黏土形狀改變了，這表示力可以做什麼？',['改變物體形狀','讓物體變輕','讓物體消失','改變顏色'],0,'用力捏、壓、拉，可以讓物體的形狀改變。'],
+     ['踢足球讓靜止的球滾出去，這是力讓球怎麼了？',['開始移動','變顏色','變重','融化'],0,'力可以讓靜止的物體開始運動。'],
+     ['守門員接住滾來的球，讓球停下來，也是用了力。',TF,0,'讓運動的物體停下來也需要力。'],
+     ['打羽毛球時把球打回去，是力改變了球的什麼？',['顏色','運動方向','重量','材質'],1,'力可以改變物體運動的方向。'],
+     ['畫力的箭頭時，箭頭越長表示什麼？',['力越小','力越大','東西越重','距離越近'],1,'箭頭長度表示力的大小，越長力越大。'],
+     ['力的三個要素是大小、方向和什麼？',['顏色','作用點','溫度','時間'],1,'力有大小、方向和作用點。'],
+     ['箭頭的起點代表什麼？',['力的大小','力的作用點','物體的重量','物體的顏色'],1,'箭頭從哪裡開始畫，就是力施加在物體的位置。'],
+     ['開門時，推離門軸越遠的地方越省力。',TF,0,'作用點不同，效果也不同；推門把附近比推門軸附近容易打開。'],
+     ['拉橡皮筋時，拉得越長表示用的力怎樣？',['越小','越大','一樣','沒有力'],1,'橡皮筋拉得越長，表示用的力越大，可用來比較力的大小。'],
+     ['下面哪一個動作是「拉」？',['推開教室門','拔河','推購物車','按電鈴'],1,'拔河是把繩子往自己這邊拉。'],
+     ['下面哪一個動作是「推」？',['拉抽屜','提水桶','推輪椅','拔蘿蔔'],2,'推輪椅是把東西往前推。'],
+     ['騎腳踏車時按煞車讓車變慢，是力改變了車子的什麼？',['快慢','顏色','形狀','材質'],0,'力可以讓物體加快或變慢。'],
+     ['兩個人用同樣大的力往相反方向拉東西，東西會怎樣？',['往大力的那邊移動','不容易移動','一定飛起來','變不見'],1,'兩邊的力一樣大、方向相反，東西就不容易移動。'],
+     ['力是看不見的，但可以從物體的變化知道它存在。',TF,0,'我們看不到力，但看得到形狀或運動的改變。']
+    ]},
+   {name:'磁力有什麼特性',facts:[
+     '磁鐵可以吸住鐵做的東西，例如迴紋針、鐵釘；不能吸住木頭、塑膠、紙。',
+     '磁鐵兩端的吸力最強，叫做磁極，分成N極和S極。',
+     '同極（N和N、S和S）互相排斥，異極（N和S）互相吸引。',
+     '磁力可以隔著紙、塑膠或水作用；距離越近，磁力越強。',
+     '指北針的指針是小磁鐵，N極會指向北方。'],
+    q:[
+     ['磁鐵可以吸住下面哪一個東西？',['橡皮擦','鐵釘','木頭筷子','塑膠尺'],1,'磁鐵可以吸住鐵做的東西，鐵釘是鐵做的。'],
+     ['磁鐵可以吸住所有金屬。',TF,1,'磁鐵只能吸住鐵等少數金屬，鋁罐就吸不起來。'],
+     ['鋁罐和鐵罐，哪一個會被磁鐵吸住？',['鋁罐','鐵罐','兩個都會','兩個都不會'],1,'鐵罐會被吸住，鋁罐不會，可以用磁鐵幫忙做資源回收分類。'],
+     ['長條形磁鐵哪裡的磁力最強？',['正中間','兩端','每個地方一樣','都沒有磁力'],1,'磁鐵兩端叫磁極，磁力最強。'],
+     ['兩塊磁鐵的N極靠近，會怎樣？',['互相吸引','互相排斥','沒有反應','黏在一起不分開'],1,'同極相斥，N極和N極會互相推開。'],
+     ['磁鐵的N極和S極靠近，會怎樣？',['互相吸引','互相排斥','冒出火花','變成一塊'],0,'異極相吸，N極和S極會互相吸引。'],
+     ['磁鐵隔著一張紙，還可以吸住迴紋針。',TF,0,'磁力可以穿過紙、塑膠、玻璃或水作用。'],
+     ['磁鐵離迴紋針越遠，吸力會怎樣？',['越強','越弱','不變','變成排斥'],1,'距離越遠，磁力越弱；越近越強。'],
+     ['指北針的N極會指向哪個方向？',['東方','南方','西方','北方'],3,'指北針的指針是小磁鐵，N極指北、S極指南。'],
+     ['生活中哪一個東西有用到磁鐵？',['冰箱門的門封','木頭椅子','玻璃杯','紙箱'],0,'冰箱門封裡有磁條，可以讓門緊緊關上。'],
+     ['把磁鐵吊起來自由轉動，停下來時N極會指向北方。',TF,0,'磁鐵可以自由轉動時，N極會指北。'],
+     ['要比較兩塊磁鐵哪一塊磁力強，可以怎麼做？',['比較誰比較重','比較能吸起幾個迴紋針','比較顏色','比較長度'],1,'吸起越多迴紋針，表示磁力越強。'],
+     ['磁鐵的形狀不同，就沒有N極和S極。',TF,1,'不論長條形、U形或圓形，磁鐵都有N極和S極。'],
+     ['用磁鐵靠近一堆砂，可以吸出什麼？',['鐵砂','貝殼','玻璃','小石頭'],0,'砂裡面的鐵砂會被磁鐵吸起來。']
+    ]},
+   {name:'還有什麼不一樣的力',facts:[
+     '東西放手會往下掉，是因為地球的吸引力，叫做重力。',
+     '彈簧和橡皮筋被拉長或壓扁後會恢復原狀，這種力叫彈力。',
+     '水會把東西往上推，叫做浮力，所以船和木頭可以浮在水面。',
+     '流動的水可以傳送動力，例如水車；風也能推動風車和帆船。'],
+    q:[
+     ['蘋果從樹上掉到地上，是因為什麼力？',['磁力','重力','浮力','彈力'],1,'地球會把東西往下吸引，這是重力。'],
+     ['彈簧被壓扁後放手會彈回來，這是什麼力？',['重力','磁力','彈力','浮力'],2,'物體想恢復原來形狀的力叫彈力。'],
+     ['木頭可以浮在水面上，是因為水有什麼力？',['浮力','磁力','彈力','摩擦力'],0,'水會把物體往上推，這個力叫浮力。'],
+     ['水車會轉動，是因為流動的水可以傳送動力。',TF,0,'流水推動水車葉片，讓水車轉動，可以用來磨米或抽水。'],
+     ['帆船在海上前進，主要是靠什麼推動？',['磁力','風力','重力','彈力'],1,'風吹在帆上，推動帆船前進。'],
+     ['下面哪一個東西有利用彈力？',['彈簧床','鐵釘','石頭','玻璃杯'],0,'彈簧床裡的彈簧被壓下後會彈回來。'],
+     ['重力只會讓東西往上飛。',TF,1,'重力是把東西往下拉，所以東西會往下掉。'],
+     ['游泳圈能讓人浮在水面上，是利用了什麼？',['重力','浮力','磁力','彈力'],1,'游泳圈裡有空氣，在水中能得到較大的浮力。'],
+     ['拉長的橡皮筋放手後會怎樣？',['一直保持拉長','縮回原來的樣子','變成磁鐵','掉到地上消失'],1,'橡皮筋有彈性，放手後會縮回原狀。'],
+     ['風車轉動，是因為什麼的力量？',['風','磁鐵','重力','浮力'],0,'流動的空氣（風）推動風車的葉片轉動。'],
+     ['以前的人利用水車，可以做什麼？',['磨米、抽水','照明','煮飯','冷凍食物'],0,'水的流動帶動水車，可以用來磨米或把水抽到田裡。'],
+     ['石頭丟進水裡會沉下去，代表石頭在水中完全沒有受到浮力。',TF,1,'石頭在水中也有受到浮力，只是浮力比較小，所以還是會沉。'],
+     ['跳水選手從跳板跳起來，利用了跳板的什麼力？',['彈力','磁力','浮力','風力'],0,'跳板被壓彎後會彈回，把選手往上彈。'],
+     ['下面哪一個是「不用直接碰到」也能作用的力？',['推門','磁力','拔河','踢球'],1,'磁力不用碰到就能吸引或排斥，重力也是。']
+    ]}
+  ]},
+ {id:'air',name:'空氣島',unit:'第三單元 奇妙的空氣',color:'#6fb7e8',dark:'#2f7cb8',bg:'#e3f2fc',
+  mats:['feather','bubble'],guard:'風風精靈',
+  acts:[
+   {name:'空氣在哪裡',facts:[
+     '空氣看不見、摸不到、沒有顏色也沒有味道，但是到處都有。',
+     '把塑膠袋打開再抓緊，袋子會鼓起來，表示裡面裝了空氣。',
+     '把杯子倒過來直直壓進水裡，杯底的紙不會濕，因為空氣占了空間。',
+     '把海綿或土塊放進水裡會冒泡泡，表示裡面有空氣。'],
+    q:[
+     ['空氣有顏色嗎？',['有，是藍色','有，是白色','沒有顏色','有，是灰色'],2,'乾淨的空氣沒有顏色，所以看不見。'],
+     ['空氣到處都有，連土壤裡也有。',TF,0,'把土塊放進水裡會冒泡，表示土壤縫隙裡有空氣。'],
+     ['把塑膠袋口抓緊後壓一壓，袋子鼓鼓的，表示什麼？',['袋子裡有空氣','袋子裡有水','袋子變重了','袋子破了'],0,'袋子裡裝了空氣，空氣占有空間。'],
+     ['杯底黏一張紙，杯口朝下直直壓進水裡，紙會怎樣？',['濕掉','不會濕','燒起來','變顏色'],1,'杯子裡的空氣占住空間，水進不去，所以紙不會濕。'],
+     ['上一題中，如果把杯子傾斜，會看到什麼？',['冒出泡泡','杯子變大','水變顏色','沒有變化'],0,'杯子傾斜時空氣跑出來，就會冒出泡泡，水跟著進到杯子裡。'],
+     ['把海綿壓進水裡，冒出泡泡，泡泡是什麼？',['空氣','肥皂','沙子','油'],0,'海綿的小洞裡有空氣，壓到水裡空氣就跑出來。'],
+     ['空氣看不見，所以空氣不占空間。',TF,1,'空氣雖然看不見，但會占空間，像氣球吹氣會變大。'],
+     ['用哪一種方法可以感覺到空氣？',['用扇子搧風','用眼睛盯著看','用耳朵聽','用嘴巴嚐'],0,'搧扇子讓空氣流動，皮膚就能感覺到風。'],
+     ['吹氣球時，氣球變大是因為什麼？',['空氣跑進去占了空間','氣球自己長大','氣球變熱','氣球吸了水'],0,'吹進去的空氣占了空間，氣球就撐大了。'],
+     ['乾淨的空氣聞起來有什麼味道？',['香香的','臭臭的','沒有味道','酸酸的'],2,'乾淨的空氣沒有味道；聞到臭味表示混了其他東西。'],
+     ['空瓶子其實是空的，裡面什麼都沒有。',TF,1,'「空」瓶子裡其實裝滿了空氣。'],
+     ['魚缸裡的打氣機打出泡泡，是為了給魚什麼？',['空氣','食物','光線','玩具'],0,'打氣機把空氣打進水裡，讓魚可以呼吸。'],
+     ['下列哪一個現象可以證明空氣存在？',['樹葉被風吹動','石頭很硬','水會結冰','太陽很亮'],0,'風就是流動的空氣，吹動樹葉表示空氣存在。']
+    ]},
+   {name:'空氣還有什麼特性',facts:[
+     '空氣會流動，流動的空氣就是風。',
+     '空氣可以被壓縮：把針筒前端壓住再推活塞，可以推進去一些。',
+     '被壓縮的空氣會想恢復原狀，放手後活塞會被推回來。',
+     '打氣筒、氣球、輪胎、氣墊都利用了空氣的特性。'],
+    q:[
+     ['流動的空氣叫做什麼？',['雲','風','雨','霧'],1,'空氣流動就形成風。'],
+     ['用手指壓住針筒前端，推活塞會怎樣？',['完全推不動','可以推進去一些','針筒會變大','空氣會變色'],1,'空氣可以被壓縮，所以活塞可以推進去一點。'],
+     ['上一題中，推進去之後放手，活塞會怎樣？',['被推回來','黏住不動','掉下來','消失'],0,'被壓縮的空氣想恢復原狀，會把活塞推回來。'],
+     ['針筒裝滿水壓住前端，活塞幾乎推不動。',TF,0,'水很難被壓縮，空氣比較容易被壓縮。'],
+     ['腳踏車輪胎打氣，是把很多空氣壓進輪胎裡。',TF,0,'打氣筒把空氣壓縮進輪胎，輪胎就變得飽滿有彈性。'],
+     ['氣墊或充氣床軟軟的有彈性，是利用什麼？',['空氣可以被壓縮','空氣有顏色','空氣很重','空氣會發光'],0,'壓下去時空氣被壓縮，放開後又彈回來。'],
+     ['下面哪一個東西沒有利用空氣可以被壓縮的特性？',['打氣筒','充氣球','輪胎','鐵釘'],3,'鐵釘和空氣的特性沒有關係。'],
+     ['風車會轉動，是因為流動的空氣推動它。',TF,0,'風推動風車的葉片，讓風車轉動。'],
+     ['壓縮空氣火箭（寶特瓶）可以飛起來，是利用什麼？',['被壓縮的空氣往外推','磁力','重力','光'],0,'空氣被壓縮後想恢復原狀，把東西推出去。'],
+     ['空氣被壓縮後，所占的空間會怎樣？',['變大','變小','一樣','消失'],1,'壓縮就是把空氣擠到更小的空間裡。'],
+     ['吹泡泡時，泡泡會飄來飄去，是因為空氣在流動。',TF,0,'空氣流動會帶著輕輕的泡泡移動。'],
+     ['下列哪一個玩具利用了空氣？',['空氣槍彈紙球','積木','拼圖','黏土'],0,'壓縮的空氣可以把紙球彈出去。']
+    ]},
+   {name:'乾淨空氣重要嗎',facts:[
+     '人和動植物都需要乾淨的空氣才能健康生活。',
+     '汽機車排的廢氣、工廠排煙、燃燒垃圾或稻草、抽菸，都會汙染空氣。',
+     '可以多走路、騎腳踏車、搭公車捷運、多種樹，讓空氣變乾淨。',
+     '空氣品質指標用顏色提醒：綠色是良好，紅色、紫色表示不健康，要減少外出。'],
+    q:[
+     ['下列哪一個會汙染空氣？',['種樹','汽機車排放廢氣','騎腳踏車','走路上學'],1,'汽機車的廢氣含有髒東西，會汙染空氣。'],
+     ['多種樹可以幫助空氣變乾淨。',TF,0,'樹木可以吸附灰塵，也讓空氣變清新。'],
+     ['空氣品質不好時，我們應該怎麼做？',['到戶外跑步','減少外出、戴口罩','打開所有窗戶','燒稻草'],1,'空氣汙染嚴重時，要減少戶外活動，出門戴口罩。'],
+     ['下列哪一個做法可以減少空氣汙染？',['爸爸開車送一個人去附近','搭公車或捷運','一直燒金紙','在家燒垃圾'],1,'搭大眾運輸工具，可以減少汽機車排放廢氣。'],
+     ['空氣品質指標是綠色時，表示什麼？',['空氣品質良好','空氣很糟','要待在家裡','快下雨了'],0,'綠色表示良好，可以放心進行戶外活動。'],
+     ['空氣品質指標是紫色時，代表空氣品質非常不健康。',TF,0,'紫色表示非常不健康，要盡量待在室內。'],
+     ['抽菸產生的二手菸，也會汙染空氣。',TF,0,'二手菸對身體有害，也是空氣汙染的一種。'],
+     ['工廠的煙囪冒出黑煙，會造成什麼問題？',['空氣汙染','水變多','植物長更快','天氣變冷'],0,'工廠排出的廢氣和黑煙會汙染空氣。'],
+     ['空氣汙染可能讓人得到哪一類疾病？',['呼吸道疾病','蛀牙','近視','骨折'],0,'吸進髒空氣，容易咳嗽、讓呼吸道生病。'],
+     ['下列哪一個不是空氣汙染的來源？',['焚燒稻草','汽車廢氣','沙塵暴','用太陽能發電'],3,'太陽能發電不會燃燒東西，比較不會汙染空氣。'],
+     ['短短的路程，可以怎麼做讓空氣更乾淨？',['騎機車','走路或騎腳踏車','叫計程車','開車'],1,'走路、騎腳踏車不會排放廢氣。'],
+     ['只要我們看不到煙，空氣就一定是乾淨的。',TF,1,'有些汙染物很小，看不見，要看空氣品質指標才知道。']
+    ]}
+  ]},
+ {id:'kitchen',name:'廚房島',unit:'第四單元 廚房裡的科學',color:'#c48be0',dark:'#7f4aa3',bg:'#f5e9fb',
+  mats:['salt','lemon'],guard:'酸酸精靈',
+  acts:[
+   {name:'如何辨認廚房中的材料',facts:[
+     '糖、鹽、麵粉看起來都是白色粉末，可以用看、摸、聞來分辨。',
+     '用放大鏡看，鹽的顆粒像小方塊，糖的顆粒比較大，麵粉是細細的粉。',
+     '把材料加進水裡攪拌：糖和鹽會溶解看不見，麵粉不會溶解，水變得混濁。',
+     '不知道是什麼的材料，絕對不可以用嘴巴嚐。'],
+    q:[
+     ['用放大鏡觀察，哪一種顆粒很像小方塊？',['鹽','麵粉','太白粉','油'],0,'鹽的結晶像一顆顆小方塊。'],
+     ['把麵粉加進水裡攪拌，會看到什麼？',['完全看不見','水變混濁，靜置後會沉澱','變成透明糖水','冒出泡泡飛走'],1,'麵粉不會溶解在水中，水會混濁，放久會沉到底。'],
+     ['把糖加進水裡攪拌，糖不見了，這叫做什麼？',['融化','溶解','蒸發','沉澱'],1,'物質在水中散開看不見，叫做溶解。'],
+     ['糖溶解在水裡以後，就完全消失了。',TF,1,'糖只是散在水裡看不見，喝起來還是甜的。'],
+     ['分辨不明的白色粉末時，哪一個方法不可以？',['用眼睛看','用手摸','用嘴巴嚐','加水看看'],2,'不知道是什麼的東西可能有危險，不可以嚐。'],
+     ['下列哪一個在水中不會溶解？',['糖','鹽','沙子','味精'],2,'沙子放進水裡攪拌也不會溶解，會沉到底下。'],
+     ['用手摸麵粉，感覺是什麼？',['細細滑滑的','粗粗刺刺的','濕濕黏黏的','很燙'],0,'麵粉的顆粒很細，摸起來細滑。'],
+     ['鹽和糖都可以溶解在水中。',TF,0,'鹽和糖放進水裡攪拌都會溶解。'],
+     ['要比較三種白色粉末，每次用的量應該怎樣？',['一樣多','隨便','越多越好','只用一點點糖'],0,'公平比較時，用量和水量都要一樣。'],
+     ['沙拉油加到水裡，會怎樣？',['溶解看不見','浮在水面上','變成糖水','變成鹽水'],1,'油不會溶在水裡，而且會浮在水面上。'],
+     ['做實驗時，材料用完的正確做法是什麼？',['整理乾淨、標示清楚','全部倒在一起','隨便放','拿去吃掉'],0,'實驗後要清潔、歸位，材料要標示清楚。'],
+     ['咖啡粉加入熱水攪拌後，水變成咖啡色但看不到粉，表示咖啡粉溶解了。',TF,0,'咖啡粉溶解在水中，水的顏色跟著改變。']
+    ]},
+   {name:'如何增加物質溶解的量',facts:[
+     '一杯水能溶解的糖或鹽有一定的量，溶不下時就會沉在杯底。',
+     '增加水量，可以溶解更多的糖或鹽。',
+     '攪拌可以讓物質溶解得比較快。',
+     '溫度比較高的水，可以溶解比較多的糖，溶得也比較快。'],
+    q:[
+     ['一杯水裡加了很多鹽，杯底出現溶不掉的鹽，表示什麼？',['鹽溶到不能再溶了','水變多了','鹽消失了','水變成鹽了'],0,'一定量的水能溶解的量有限，多出來的會沉在杯底。'],
+     ['想讓杯底剩下的鹽溶解，可以怎麼做？',['加更多水','加更多鹽','放進冰箱','蓋上蓋子'],0,'水量增加，可以溶解的鹽也會增加。'],
+     ['攪拌可以讓糖溶解得比較快。',TF,0,'攪拌讓糖和水接觸更多，溶得更快。'],
+     ['同樣多的水，熱水和冷水哪一個可以溶解比較多的糖？',['熱水','冷水','一樣多','都不能'],0,'溫度高的水可以溶解比較多的糖。'],
+     ['冰紅茶加糖不容易溶解，可以怎麼做？',['用溫熱的紅茶先溶糖','加冰塊','不要攪拌','放到冷凍庫'],0,'溫度高的液體溶糖比較快，也溶得比較多。'],
+     ['水量越多，可以溶解的糖就越少。',TF,1,'水量越多，可以溶解的糖越多。'],
+     ['比較「水量」對溶解量的影響時，哪一個條件要改變？',['水量','水的溫度','糖的種類','攪拌次數'],0,'只改變要比較的條件（水量），其他條件都要相同。'],
+     ['方糖和砂糖哪一個溶得比較快？',['方糖','砂糖','一樣快','都不會溶'],1,'砂糖顆粒小、分散開來，溶解得比較快。'],
+     ['溶解在水裡的糖，可以用什麼方法知道它還在？',['嚐嚐看是否有甜味（確定安全時）','用磁鐵吸','用耳朵聽','秤杯子的顏色'],0,'糖水看起來像清水，但嚐起來是甜的。'],
+     ['做溶解實驗時，每次加入的糖量要一樣，才能公平比較。',TF,0,'每次加相同的量，才能數出總共溶解了多少。'],
+     ['把一匙鹽加進一杯水攪拌到全部溶解，和原來那杯水比起來，整杯變得怎樣？',['比較重','比較輕','一樣重','沒有重量'],0,'鹽溶解後還在水裡，所以整杯鹽水比原來的水重。'],
+     ['做果汁時，糖在下列哪種情況溶得最快？',['溫水並攪拌','冰水不攪拌','冷水不攪拌','冰塊上'],0,'溫度高再加上攪拌，溶解最快。']
+    ]},
+   {name:'怎麼辨認水溶液的酸鹼',facts:[
+     '水溶液可以分成酸性、中性、鹼性。',
+     '紫色高麗菜汁可以檢驗酸鹼：遇到酸性變紅色或粉紅色，遇到鹼性變綠色或藍綠色，中性維持紫色。',
+     '石蕊試紙：酸性讓藍色石蕊試紙變紅；鹼性讓紅色石蕊試紙變藍。',
+     '醋、檸檬汁是酸性；小蘇打水、肥皂水是鹼性；糖水、鹽水是中性。',
+     '不知道的水溶液不可以嚐，也不可以聞得太靠近。'],
+    q:[
+     ['醋是哪一種水溶液？',['酸性','中性','鹼性','都不是'],0,'醋是酸性的。'],
+     ['肥皂水是哪一種水溶液？',['酸性','中性','鹼性','不知道'],2,'肥皂水是鹼性的。'],
+     ['糖水是哪一種水溶液？',['酸性','中性','鹼性','強酸'],1,'糖水是中性的。'],
+     ['把檸檬汁滴進紫色高麗菜汁，顏色會變成什麼？',['紅色或粉紅色','綠色','藍色','黑色'],0,'檸檬汁是酸性，會讓紫色高麗菜汁變紅。'],
+     ['把小蘇打水滴進紫色高麗菜汁，顏色會變成什麼？',['紅色','綠色或藍綠色','紫色不變','白色'],1,'小蘇打水是鹼性，會讓紫色高麗菜汁變綠。'],
+     ['鹽水加入紫色高麗菜汁，顏色會維持紫色。',TF,0,'鹽水是中性，紫色高麗菜汁顏色不會改變。'],
+     ['酸性水溶液會讓藍色石蕊試紙變成什麼顏色？',['紅色','藍色','綠色','黃色'],0,'酸性會讓藍色石蕊試紙變紅。'],
+     ['鹼性水溶液會讓紅色石蕊試紙變成什麼顏色？',['藍色','紅色','紫色','白色'],0,'鹼性會讓紅色石蕊試紙變藍。'],
+     ['中性水溶液會讓石蕊試紙的顏色改變。',TF,1,'中性水溶液不會改變紅色或藍色石蕊試紙的顏色。'],
+     ['下面哪一個是酸性的？',['檸檬汁','小蘇打水','肥皂水','鹽水'],0,'檸檬汁酸酸的，是酸性。'],
+     ['下面哪一個是鹼性的？',['醋','檸檬汁','小蘇打水','糖水'],2,'小蘇打水是鹼性。'],
+     ['不知道是什麼的水溶液，可以喝一口看看是不是酸的。',TF,1,'不明的水溶液可能有危險，絕對不能嚐。'],
+     ['汽水裡有很多氣泡，汽水是哪一種水溶液？',['酸性','鹼性','中性','不是水溶液'],0,'汽水溶有二氧化碳，是酸性。'],
+     ['紫色高麗菜汁可以用來檢驗水溶液的什麼？',['酸鹼性','溫度','重量','甜度'],0,'紫色高麗菜汁遇到酸、鹼會變色，可以當作酸鹼指示劑。']
+    ]}
+  ]}
+];
+
+/* ===== 寶物與道具 ===== */
+const MATS={
+ dew:{n:'晨露水晶',from:'植物島'},seed:{n:'魔法種子',from:'植物島'},
+ magnet:{n:'閃亮磁石',from:'力量島'},spring:{n:'彈跳彈簧',from:'力量島'},
+ feather:{n:'雲朵羽毛',from:'空氣島'},bubble:{n:'彩虹泡泡',from:'空氣島'},
+ salt:{n:'鹽之結晶',from:'廚房島'},lemon:{n:'酸酸檸檬',from:'廚房島'},
+ star:{n:'星星砂',from:'三顆星過關'}
+};
+// 道具：r=配方（材料，可重複），use=使用方式
+const TOOLS=[
+ {id:'shovel',n:'魔法小鏟',r:['seed','magnet'],d:'敲掉任選一格方塊（也能清掉迷霧）。',use:'cell'},
+ {id:'glove',n:'磁力手套',r:['magnet','spring'],d:'任選兩格方塊交換位置，不用相鄰，也不扣步數。',use:'two'},
+ {id:'fan',n:'旋風羽扇',r:['feather','bubble'],d:'清除選定的一整橫排。',use:'row'},
+ {id:'bomb',n:'彈跳果實',r:['lemon','spring'],d:'在選定的位置爆開，清除周圍3×3。',use:'cell'},
+ {id:'glasses',n:'智慧眼鏡',r:['seed','feather'],d:'答題時使用，刪掉兩個錯誤選項。',use:'quiz'},
+ {id:'potion',n:'彩虹藥水',r:['dew','lemon','salt'],d:'把選定的方塊變成彩虹球。',use:'cell'},
+ {id:'hourglass',n:'時光沙漏',r:['bubble','star'],d:'馬上增加5步。',use:'now'},
+ {id:'wand',n:'星光魔杖',r:['star','star','dew'],d:'清除盤面上數量最多的那一種方塊。',use:'now'}
+];
+
+/* ===== 關卡設計（每座島9關） =====
+   g: 收集目標 [類型索引,數量]，fog: 迷霧格數，m: 見習步數 */
+const LEVELS=[
+ {g:[[0,20],[1,20]],m:18},
+ {g:[[2,25],[3,25]],m:20},
+ {g:[[4,18]],fog:14,m:22},
+ {g:[[1,28],[2,28]],m:22},
+ {g:[[3,30],[0,25]],m:22},
+ {g:[[4,22]],fog:20,m:26},
+ {g:[[0,25],[2,25],[4,22]],m:26},
+ {g:[[1,30]],fog:26,m:28},
+ {g:[[3,32],[4,32]],fog:24,m:30}
+];
+const TIERS=[
+ {n:'見習',mul:1,rescue:2,desc:'步數比較多；步數用完可以答題換步數。'},
+ {n:'進階',mul:.72,rescue:0,desc:'步數變少；步數用完就失敗，要重新挑戰。'},
+ {n:'大師',mul:.58,rescue:0,desc:'步數最少，考驗真正的魔法實力！'}
+];
+
+/* ===== 手繪風 SVG 美術 ===== */
+const OL='#4a3b5c';
+const sv=(b,vb='0 0 48 48')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
+const S2=`stroke="${OL}" stroke-width="2.2"`;
+const HL=(x,y,rx=3,ry=2)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".75"/>`;
+
+/* 方塊：每座島5種，顏色依序 紅、橙、黃、綠、藍紫 */
+const TILE_ART={
+plant:[
+ // 0 蘋果（果實）
+ `<path d="M24 15c-4-4-14-3-14 9 0 9 6 16 10 16 2 0 3-1 4-1s2 1 4 1c4 0 10-7 10-16 0-12-10-13-14-9z" fill="#ef5a5a" ${S2}/><path d="M24 15c0-4 1-6 3-8" fill="none" ${S2}/><path d="M26 11c3-3 7-3 9-1-2 3-6 4-9 1z" fill="#7cc46a" ${S2}/>${HL(16,22,3,4)}`,
+ // 1 紅蘿蔔（根）
+ `<path d="M17 17c4-3 12-3 15 0 2 3-5 18-8 23-3-5-10-20-7-23z" fill="#f59a3c" ${S2}/><path d="M20 23l4 1M22 29l3 0M27 21l-3 1" stroke="${OL}" stroke-width="1.6"/><path d="M24 16c-2-5-6-8-9-8 1 4 4 7 9 8zM24 16c0-5 2-9 5-10 0 4-2 8-5 10zM25 16c3-4 7-5 10-4-2 3-6 4-10 4z" fill="#7cc46a" ${S2}/>`,
+ // 2 向日葵（花）
+ `<g fill="#ffd23e" ${S2}>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="24" cy="11" rx="4.5" ry="7" transform="rotate(${a} 24 24)"/>`).join('')}</g><circle cx="24" cy="24" r="7.5" fill="#9a5b2e" ${S2}/><g fill="#5a3418"><circle cx="22" cy="22" r="1.2"/><circle cx="26" cy="23" r="1.2"/><circle cx="23" cy="27" r="1.2"/></g>`,
+ // 3 葉子
+ `<path d="M10 38C9 22 20 9 39 9c1 19-11 30-29 29z" fill="#6cc25e" ${S2}/><path d="M10 38L32 16M18 30l-1-7M24 24l-1-7M18 30l7 0M24 24l7 0" fill="none" stroke="${OL}" stroke-width="1.8"/>${HL(30,15,3,2)}`,
+ // 4 牽牛花
+ `<path d="M24 26L9 12c4-4 26-4 30 0z" fill="#a479e0" ${S2}/><path d="M24 26L13 14c5-2 17-2 22 0z" fill="#c8a9f2"/><path d="M20 26h8l-2 13h-4z" fill="#6cc25e" ${S2}/><circle cx="24" cy="15" r="3" fill="#fff6c8" ${S2}/>`
+],
+force:[
+ // 0 U形磁鐵
+ `<path d="M10 12h9v14c0 6 10 6 10 0V12h9v14c0 18-28 18-28 0z" fill="#ef5a5a" ${S2}/><path d="M10 12h9v7h-9zM29 12h9v7h-9z" fill="#dfe6ee" ${S2}/><text x="14.5" y="18" font-size="6" font-weight="900" fill="${OL}" text-anchor="middle" stroke="none">N</text><text x="33.5" y="18" font-size="6" font-weight="900" fill="${OL}" text-anchor="middle" stroke="none">S</text>`,
+ // 1 球
+ `<circle cx="24" cy="24" r="14" fill="#f59a3c" ${S2}/><path d="M10 24h28M24 10v28M14 14c5 5 5 15 0 20M34 14c-5 5-5 15 0 20" fill="none" stroke="${OL}" stroke-width="1.8"/>${HL(18,17,3,2)}`,
+ // 2 彈簧
+ `<path d="M14 9h20M14 39h20" ${S2}/><path d="M16 9c22 2 22 6 0 8s-22 6 0 8 22 6 0 8-22 4 0 6" fill="none" stroke="${OL}" stroke-width="5.4"/><path d="M16 9c22 2 22 6 0 8s-22 6 0 8 22 6 0 8-22 4 0 6" fill="none" stroke="#ffd23e" stroke-width="3"/>`,
+ // 3 水車
+ `<circle cx="24" cy="24" r="13" fill="#bfe8a8" ${S2}/>${[0,45,90,135].map(a=>`<path d="M24 9v30" stroke="${OL}" stroke-width="2.2" transform="rotate(${a} 24 24)"/>`).join('')}${[0,45,90,135,180,225,270,315].map(a=>`<rect x="21" y="7" width="6" height="5" rx="1" fill="#55b04a" ${S2} transform="rotate(${a} 24 24)"/>`).join('')}<circle cx="24" cy="24" r="3.5" fill="#fff6c8" ${S2}/>`,
+ // 4 帆船
+ `<path d="M8 32h32l-5 7H13z" fill="#5a8fe0" ${S2}/><path d="M24 8v24" ${S2}/><path d="M25 9c8 6 11 14 11 20H25z" fill="#fff" ${S2}/><path d="M23 13c-5 5-8 11-9 16h9z" fill="#bcd6ff" ${S2}/><path d="M24 8l6 2-6 2" fill="#ef5a5a" ${S2}/>`
+],
+air:[
+ // 0 氣球
+ `<path d="M24 34c-8 0-13-8-13-15a13 13 0 0 1 26 0c0 7-5 15-13 15z" fill="#ef5a5a" ${S2}/><path d="M22 34l2 3 2-3z" fill="#ef5a5a" ${S2}/><path d="M24 37c-3 3 3 5 0 8" fill="none" stroke="${OL}" stroke-width="1.8"/>${HL(18,15,3,4)}`,
+ // 1 風車
+ `<path d="M23 25l2 0 2 16h-6z" fill="#c99b6d" ${S2}/><path d="M24 24c-2-7 0-13 6-15 1 6-1 11-6 15z" fill="#f59a3c" ${S2}/><path d="M24 24c7-2 13 0 15 6-6 1-11-1-15-6z" fill="#ffd23e" ${S2}/><path d="M24 24c2 7 0 13-6 15-1-6 1-11 6-15z" fill="#f59a3c" ${S2}/><path d="M24 24c-7 2-13 0-15-6 6-1 11 1 15 6z" fill="#ffd23e" ${S2}/><circle cx="24" cy="24" r="2.5" fill="#fff" ${S2}/>`,
+ // 2 紙飛機
+ `<path d="M6 24L42 10 30 38l-7-9z" fill="#ffe36b" ${S2}/><path d="M42 10L23 29l-2 9 3-7" fill="#f5c728" ${S2}/><path d="M6 24l17 5" fill="none" stroke="${OL}" stroke-width="1.8"/>`,
+ // 3 小樹（乾淨空氣）
+ `<path d="M21 30h6v10h-6z" fill="#b07a4a" ${S2}/><path d="M24 7c8 0 14 6 13 13 3 2 3 9-3 11H14c-6-2-6-9-3-11-1-7 5-13 13-13z" fill="#5fbf5a" ${S2}/>${HL(18,14,3,2)}<circle cx="30" cy="20" r="1.6" fill="#ef5a5a"/><circle cx="19" cy="24" r="1.6" fill="#ef5a5a"/>`,
+ // 4 泡泡
+ `<circle cx="20" cy="26" r="12" fill="#8fd3f5" ${S2}/><circle cx="34" cy="14" r="6" fill="#b9e6fb" ${S2}/><circle cx="35" cy="33" r="4" fill="#b9e6fb" ${S2}/>${HL(15,21,3.5,2.5)}${HL(32,12,1.6,1.2)}`
+],
+kitchen:[
+ // 0 醋瓶（酸）
+ `<path d="M19 6h10v6c5 3 7 7 7 12v14c0 2-2 4-4 4H16c-2 0-4-2-4-4V24c0-5 2-9 7-12z" fill="#ef6a6a" ${S2}/><rect x="18" y="4" width="12" height="5" rx="1.5" fill="#fff" ${S2}/><rect x="16" y="24" width="16" height="10" rx="2" fill="#fff4dc" ${S2}/><text x="24" y="32" font-size="7" font-weight="900" fill="${OL}" text-anchor="middle" stroke="none">醋</text>`,
+ // 1 木湯匙（攪拌）
+ `<ellipse cx="17" cy="16" rx="8" ry="10" transform="rotate(-35 17 16)" fill="#f2a64c" ${S2}/><ellipse cx="17" cy="16" rx="4.5" ry="6" transform="rotate(-35 17 16)" fill="#d98a32"/><path d="M22 22l17 17" stroke="${OL}" stroke-width="7"/><path d="M22 22l17 17" stroke="#f2a64c" stroke-width="4"/>`,
+ // 2 檸檬
+ `<path d="M8 24c0-8 7-14 16-14s16 6 16 14-7 14-16 14S8 32 8 24z" fill="#ffe14a" ${S2}/><path d="M8 24l-3 0M40 24h3" ${S2}/><path d="M14 19c2-3 5-4 8-4" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M24 10c2-3 5-4 8-3" fill="none" stroke="${OL}" stroke-width="1.8"/><path d="M27 8c2-2 6-2 7 0-2 2-5 2-7 0z" fill="#7cc46a" ${S2}/>`,
+ // 3 肥皂（鹼）
+ `<rect x="8" y="18" width="32" height="18" rx="7" fill="#7fc7e8" ${S2}/><path d="M13 23h14" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="12" r="5" fill="#e6f6ff" ${S2}/><circle cx="29" cy="9" r="3.5" fill="#e6f6ff" ${S2}/><circle cx="35" cy="14" r="2.5" fill="#e6f6ff" ${S2}/>`,
+ // 4 紫色高麗菜
+ `<circle cx="24" cy="25" r="14" fill="#9b5fd0" ${S2}/><path d="M24 11c-6 6-6 22 0 28M24 11c6 6 6 22 0 28M11 22c8 2 18 2 26 0" fill="none" stroke="#e3cdf7" stroke-width="2"/><path d="M14 15c3-4 7-5 10-4 3-1 7 0 10 4" fill="none" stroke="${OL}" stroke-width="2"/>${HL(18,19,2.5,2)}`
+]};
+const TILE_BG=['#ffd4d8','#ffe2c4','#fff0b0','#d6f2c9','#e0d8fb'];
+
+/* 寶物材料 */
+const MAT_ART={
+ dew:`<path d="M24 6C18 16 12 22 12 29a12 12 0 0 0 24 0c0-7-6-13-12-23z" fill="#8fe0f5" ${S2}/><path d="M18 28c0 4 3 7 6 7" fill="none" stroke="#fff" stroke-width="2.4"/>`,
+ seed:`<ellipse cx="24" cy="27" rx="10" ry="13" fill="#c98d4e" ${S2}/><path d="M24 14c0-5 3-8 7-9 0 5-3 8-7 9zM24 14c-1-4-4-6-7-6 0 4 3 6 7 6z" fill="#7cc46a" ${S2}/><path d="M24 17v18" stroke="#8a5a2a" stroke-width="1.8"/>${HL(20,24,2,3)}`,
+ magnet:`<path d="M24 6l14 10-5 20H15l-5-20z" fill="#9aa7c7" ${S2}/><path d="M24 6l-4 12 4 18 4-18z" fill="#c9d3ea"/><path d="M10 16h28" stroke="${OL}" stroke-width="1.6"/>${HL(18,13,2,1.5)}<path d="M38 8l2-3M41 12l3-1" stroke="#ffd23e" stroke-width="2"/>`,
+ spring:`<path d="M15 10c18 1 18 5 0 7s-18 5 0 7 18 5 0 7-18 4 0 6" fill="none" stroke="${OL}" stroke-width="5.6"/><path d="M15 10c18 1 18 5 0 7s-18 5 0 7 18 5 0 7-18 4 0 6" fill="none" stroke="#ff9d5c" stroke-width="3.2"/>`,
+ feather:`<path d="M36 8C22 10 12 22 12 38c12-2 24-14 24-30z" fill="#f4f7ff" ${S2}/><path d="M12 38L32 13" stroke="${OL}" stroke-width="1.8"/><path d="M18 31l-3-4M22 26l-3-5M26 21l-2-5M20 30l5 1M24 25l6 1" stroke="#b9c3e6" stroke-width="1.6"/>`,
+ bubble:`<circle cx="24" cy="24" r="15" fill="#e4f6ff" ${S2}/><path d="M13 21a12 12 0 0 1 9-9" fill="none" stroke="#ff9bd2" stroke-width="2.4"/><path d="M14 28a11 11 0 0 0 6 7" fill="none" stroke="#8fd3f5" stroke-width="2.4"/><path d="M34 17a11 11 0 0 1 1 8" fill="none" stroke="#ffe14a" stroke-width="2.4"/>`,
+ salt:`<path d="M24 6l14 8v16l-14 8-14-8V14z" fill="#f2f5fa" ${S2}/><path d="M24 6v16l14-8M24 22l-14-8M24 22v16" fill="none" stroke="#b6bfd4" stroke-width="1.6"/>`,
+ lemon:TILE_ART.kitchen[2],
+ star:`<path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd23e" ${S2}/><circle cx="12" cy="10" r="1.6" fill="#ffd23e"/><circle cx="39" cy="36" r="1.6" fill="#ffd23e"/>`
+};
+/* 道具 */
+const TOOL_ART={
+ shovel:`<path d="M29 19l9-9" stroke="${OL}" stroke-width="6"/><path d="M29 19l9-9" stroke="#c99b6d" stroke-width="3.2"/><path d="M12 26l9-9 9 9-6 10c-3 4-9 3-12 0s-4-9 0-10z" fill="#ffc35a" ${S2}/><path d="M35 7l5 5" ${S2}/><circle cx="12" cy="12" r="2" fill="#ffd23e"/>`,
+ glove:`<path d="M14 40V22c0-3 4-3 4 0V12c0-3 4-3 4 0v8-10c0-3 4-3 4 0v10-8c0-3 4-3 4 0v10l3-3c2-2 5 0 4 2l-6 11c-2 4-4 8-9 8h-8z" fill="#ef5a5a" ${S2}/><path d="M14 34h16" stroke="#fff" stroke-width="2.4"/><path d="M38 9l4-2M40 15l4 0" stroke="#ffd23e" stroke-width="2"/>`,
+ fan:`<path d="M24 40L8 16c8-8 24-8 32 0z" fill="#bfe6ff" ${S2}/><path d="M24 40L16 12M24 40V10M24 40l8-28" stroke="${OL}" stroke-width="1.6"/><path d="M6 30c4-2 7-2 10 0M32 30c4-2 7-2 10 0" fill="none" stroke="#6fb7e8" stroke-width="2.2"/>`,
+ bomb:`<circle cx="22" cy="28" r="13" fill="#ffd23e" ${S2}/><path d="M28 16c2-5 6-7 10-6" fill="none" ${S2}/><path d="M36 6l2 4 4-1-3 3 2 4-4-2-3 3 1-4-4-2 4-1z" fill="#ff7a3a" stroke="${OL}" stroke-width="1.4"/>${HL(17,23,3,2.5)}<path d="M16 32c3 3 9 3 12 0" fill="none" stroke="${OL}" stroke-width="1.8"/>`,
+ glasses:`<circle cx="15" cy="26" r="8" fill="#d8f0ff" ${S2}/><circle cx="33" cy="26" r="8" fill="#d8f0ff" ${S2}/><path d="M23 25c1-2 1-2 2 0M7 24l-3-4M41 24l3-4" ${S2}/>${HL(12,23,2.5,1.6)}${HL(30,23,2.5,1.6)}<path d="M22 10l2-4 2 4 4 1-4 1-2 4-2-4-4-1z" fill="#ffd23e"/>`,
+ potion:`<path d="M19 6h10v8l7 12c3 6-1 14-8 14h-8c-7 0-11-8-8-14l7-12z" fill="#fff" ${S2}/><path d="M13 28h22c1 5-2 9-7 9h-8c-5 0-8-4-7-9z" fill="url(#rb)"/><path d="M18 6h12" ${S2}/><defs><linearGradient id="rb"><stop offset="0" stop-color="#ff8fb0"/><stop offset=".35" stop-color="#ffd23e"/><stop offset=".7" stop-color="#7cd36a"/><stop offset="1" stop-color="#8fa8ff"/></linearGradient></defs>`,
+ hourglass:`<path d="M13 6h22M13 42h22" ${S2}/><path d="M15 6c0 10 9 12 9 18s-9 8-9 18h18c0-10-9-12-9-18s9-8 9-18z" fill="#e8f2ff" ${S2}/><path d="M18 40c1-5 5-7 6-7s5 2 6 7zM20 13h8l-4 6z" fill="#ffd23e"/>`,
+ wand:`<path d="M10 40L28 22" stroke="${OL}" stroke-width="6"/><path d="M10 40L28 22" stroke="#c48be0" stroke-width="3.2"/><path d="M32 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23e" ${S2}/><circle cx="14" cy="14" r="1.8" fill="#ffd23e"/><circle cx="42" cy="32" r="1.8" fill="#ffd23e"/>`
+};
+
+/* 四座島的守護精靈（原創） */
+function guardSVG(k,awake){
+ const col=['#7cd36a','#f59a5c','#7cc3f0','#c48be0'][k];
+ const ear=[
+  `<path d="M28 26c-6-10-2-18 4-20 4 6 2 14-4 20zM52 26c6-10 2-18-4-20-4 6-2 14 4 20z" fill="#9fe08a" ${S2}/>`,
+  `<path d="M24 28l-4-14 10 6zM56 28l4-14-10 6z" fill="#ef5a5a" ${S2}/><path d="M20 14h6M54 14h6" stroke="#dfe6ee" stroke-width="3"/>`,
+  `<path d="M22 30c-8-2-10-10-6-14 6 0 9 6 6 14zM58 30c8-2 10-10 6-14-6 0-9 6-6 14z" fill="#fff" ${S2}/>`,
+  `<path d="M30 22c-2-8 2-14 8-14-1 6-4 10-8 14z" fill="#7cc46a" ${S2}/><circle cx="52" cy="14" r="5" fill="#ffe14a" ${S2}/>`][k];
+ const g=awake?'':'filter="url(#gs)"';
+ return sv(`<defs><filter id="gs"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer></filter></defs><g ${g}>${ear}<ellipse cx="40" cy="44" rx="24" ry="22" fill="${col}" ${S2}/><ellipse cx="40" cy="50" rx="14" ry="11" fill="#fff8ee" opacity=".8"/>
+ ${awake?`<ellipse cx="32" cy="40" rx="3" ry="3.8" fill="${OL}"/><ellipse cx="48" cy="40" rx="3" ry="3.8" fill="${OL}"/><circle cx="33" cy="39" r="1.1" fill="#fff"/><circle cx="49" cy="39" r="1.1" fill="#fff"/>`:`<path d="M28 41q4 3 8 0M44 41q4 3 8 0" fill="none" stroke="${OL}" stroke-width="2.2"/>`}
+ <ellipse cx="26" cy="48" rx="3.5" ry="2.2" fill="#ffb3c7"/><ellipse cx="54" cy="48" rx="3.5" ry="2.2" fill="#ffb3c7"/><path d="M37 47q3 3 6 0" fill="none" stroke="${OL}" stroke-width="2"/></g>
+ ${awake?'':`<text x="62" y="22" font-size="11" font-weight="900" fill="${OL}" stroke="none">z</text><text x="68" y="13" font-size="8" font-weight="900" fill="${OL}" stroke="none">z</text>`}`,'0 0 80 72');
+}
+/* 島嶼 */
+function islandSVG(k){
+ const top=[
+  `<path d="M30 40c0-10 8-14 14-14M44 26c4-8 12-9 16-6-3 6-9 8-16 6z" fill="#6cc25e" ${S2}/><circle cx="74" cy="34" r="7" fill="#ffd23e" ${S2}/><circle cx="74" cy="34" r="3" fill="#9a5b2e"/><path d="M74 41v10" ${S2}/>`,
+  `<path d="M28 50V30h7v14c0 4 8 4 8 0V30h7v20" fill="#ef5a5a" ${S2}/><path d="M64 50c14-1 14-4 0-6s-14-4 0-6 14-4 0-6" fill="none" stroke="${OL}" stroke-width="4"/><path d="M64 50c14-1 14-4 0-6s-14-4 0-6 14-4 0-6" fill="none" stroke="#ffd23e" stroke-width="2"/>`,
+  `<path d="M40 22c-6 0-10 5-10 11s5 12 10 12 10-6 10-12-4-11-10-11z" fill="#ef5a5a" ${S2}/><path d="M40 45v8" ${S2}/><circle cx="66" cy="34" r="8" fill="#b9e6fb" ${S2}/><circle cx="76" cy="24" r="4" fill="#b9e6fb" ${S2}/>`,
+  `<path d="M28 34h26l-3 16H31z" fill="#fff" ${S2}/><path d="M30 40h22" stroke="#c48be0" stroke-width="5"/><path d="M60 40c0-6 5-10 12-10s12 4 12 10-5 10-12 10-12-4-12-10z" fill="#ffe14a" ${S2}/>`][k];
+ const c=ISLANDS[k];
+ return sv(`<ellipse cx="54" cy="66" rx="48" ry="10" fill="#9fd8f0" opacity=".6"/><path d="M10 58c4-10 20-12 44-12s40 2 44 12c-4 8-20 12-44 12S14 66 10 58z" fill="${c.color}" ${S2}/><path d="M14 60c8 5 20 7 40 7s32-2 40-7" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>${top}`,'0 0 108 78');
+}
+const ICON={
+ star:on=>sv(`<path d="M24 5l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="${on?'#ffd23e':'#e6dff0'}" ${S2}/>`),
+ lock:sv(`<rect x="12" y="22" width="24" height="18" rx="4" fill="#cfc4de" ${S2}/><path d="M17 22v-6a7 7 0 0 1 14 0v6" fill="none" ${S2}/>`),
+ back:sv(`<path d="M28 10L14 24l14 14" fill="none" stroke="${OL}" stroke-width="5"/>`),
+ pot:sv(`<path d="M8 20h32l-3 18c-1 3-3 4-6 4H17c-3 0-5-1-6-4z" fill="#9a8bc2" ${S2}/><path d="M6 20h36" ${S2}/><path d="M12 26h24" stroke="#fff" stroke-width="2" opacity=".5"/><circle cx="18" cy="13" r="4" fill="#b9f0a8" ${S2}/><circle cx="27" cy="10" r="3" fill="#ffe14a" ${S2}/><circle cx="33" cy="15" r="2.5" fill="#ff9bd2" ${S2}/>`),
+ book:sv(`<path d="M8 10c6-2 12-2 16 2 4-4 10-4 16-2v28c-6-2-12-2-16 2-4-4-10-4-16-2z" fill="#ffe9b8" ${S2}/><path d="M24 12v28" ${S2}/><path d="M12 18h8M12 24h8M28 18h8M28 24h8" stroke="#c9a86a" stroke-width="2"/>`),
+ bag:sv(`<path d="M12 18c0-6 5-10 12-10s12 4 12 10l4 20c0 3-2 4-5 4H13c-3 0-5-1-5-4z" fill="#f5b06b" ${S2}/><path d="M16 18h16" ${S2}/><path d="M24 26l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffe14a" stroke="${OL}" stroke-width="1.4"/>`),
+ gear:sv(`<circle cx="24" cy="24" r="8" fill="#fff" ${S2}/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="21" y="6" width="6" height="8" rx="2" fill="#cfc4de" ${S2} transform="rotate(${a} 24 24)"/>`).join('')}<circle cx="24" cy="24" r="10" fill="#cfc4de" ${S2}/><circle cx="24" cy="24" r="4" fill="#fff" ${S2}/>`),
+ shoe:sv(`<path d="M6 32c0-8 4-14 10-14 2 4 8 6 12 6 6 0 14 2 14 8v4H6z" fill="#7cc3f0" ${S2}/><path d="M6 36h36" ${S2}/>`),
+ q:sv(`<circle cx="24" cy="24" r="17" fill="#ffd23e" ${S2}/><path d="M18 19c0-4 3-6 6-6s6 2 6 6c0 5-6 5-6 10" fill="none" stroke="${OL}" stroke-width="3.6"/><circle cx="24" cy="35" r="2.4" fill="${OL}"/>`)
+};
+
+/* ===== 魔法夥伴（原創萌系小動物，可選可命名） ===== */
+const PETS=[
+ {id:'puff',n:'粉粉垂耳狗',def:'泡芙',c:'#ffd6e8',s:'#ff9fc8',gem:'heart',gc:'#ff5f8f',eye:'#7a5bd0',ear:'floppy',d:'軟軟的大耳朵會跟著開心搖來搖去。'},
+ {id:'luna',n:'星星長耳兔',def:'露露',c:'#e4d6ff',s:'#b99cf2',gem:'star',gc:'#ffcd2e',eye:'#5b7fe0',ear:'bunny',d:'晚上會偷偷收集星星砂。'},
+ {id:'mint',n:'葉葉小狐',def:'薄荷',c:'#d4f3dc',s:'#8fd8a4',gem:'leaf',gc:'#4fb35e',eye:'#3f8a5a',ear:'fox',d:'最喜歡在植物島散步。'},
+ {id:'sora',n:'泡泡雲貓',def:'蘇拉',c:'#d6edff',s:'#94cdf5',gem:'bubble',gc:'#5fb4ee',eye:'#4a7fd0',ear:'cat',d:'打噴嚏會冒出彩虹泡泡。'},
+ {id:'honey',n:'檸檬小熊',def:'蜜蜜',c:'#fff1bf',s:'#ffd35c',gem:'drop',gc:'#ffa92e',eye:'#a06a2a',ear:'bear',d:'口袋裡總是有一片檸檬。'},
+ {id:'cream',n:'棉花糖羊',def:'奶霜',c:'#fff8f0',s:'#ffc9d9',gem:'gem',gc:'#c48be0',eye:'#8a5bc0',ear:'sheep',d:'毛毛蓬蓬的，抱起來像雲朵。'}
+];
+function petGem(g,gc){
+ const s=`stroke="${OL}" stroke-width="1.8"`;
+ return {heart:`<path d="M50 41c-5-4-9-7-9-11 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 4-4 7-9 11z" fill="${gc}" ${s}/>`,
+ star:`<path d="M50 24l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${gc}" ${s}/>`,
+ leaf:`<path d="M43 40c0-9 6-15 14-15 0 9-6 15-14 15z" fill="${gc}" ${s}/><path d="M44 39l11-12" stroke="${OL}" stroke-width="1.4"/>`,
+ bubble:`<circle cx="50" cy="33" r="7" fill="${gc}" ${s}/><circle cx="48" cy="31" r="2.2" fill="#fff"/>`,
+ drop:`<path d="M50 23c-4 6-7 9-7 13a7 7 0 0 0 14 0c0-4-3-7-7-13z" fill="${gc}" ${s}/><circle cx="47.5" cy="35" r="1.6" fill="#fff"/>`,
+ gem:`<path d="M44 29l3-4h6l3 4-6 10z" fill="${gc}" ${s}/><path d="M44 29h12M47 25l3 4 3-4" fill="none" stroke="${OL}" stroke-width="1.2"/>`}[g];}
+function petSVG(id,mood){
+ const P=PETS.find(p=>p.id===id)||PETS[0];const c=P.c,s=P.s;
+ const ears={
+  floppy:`<path d="M24 36C8 38 2 60 8 78c3 7 12 6 14-2 3-12 6-24 8-36z" fill="${c}" ${S2}/><path d="M76 36c16 2 22 24 16 42-3 7-12 6-14-2-3-12-6-24-8-36z" fill="${c}" ${S2}/><path d="M16 50c-5 6-7 16-5 24M84 50c5 6 7 16 5 24" fill="none" stroke="${s}" stroke-width="5" stroke-linecap="round"/>`,
+  bunny:`<path d="M34 34C26 18 28 4 36 4s12 14 8 30z" fill="${c}" ${S2}/><path d="M66 34c8-16 6-30-2-30s-12 14-8 30z" fill="${c}" ${S2}/><path d="M36 30c-4-10-3-20 0-21 4 1 5 11 4 21zM64 30c4-10 3-20 0-21-4 1-5 11-4 21z" fill="${s}"/>`,
+  fox:`<path d="M24 38L20 10l22 16z" fill="${c}" ${S2}/><path d="M76 38l4-28-22 16z" fill="${c}" ${S2}/><path d="M25 32l-2-15 11 9zM75 32l2-15-11 9z" fill="${s}"/><path d="M20 10c-2-5 2-8 6-6-1 3-3 5-6 6zM80 10c2-5-2-8-6-6 1 3 3 5 6 6z" fill="#4fb35e" ${S2}/>`,
+  cat:`<path d="M24 40l2-24 18 12z" fill="${c}" ${S2}/><path d="M76 40l-2-24-18 12z" fill="${c}" ${S2}/><path d="M28 34l1-12 9 6zM72 34l-1-12-9 6z" fill="${s}"/>`,
+  bear:`<circle cx="27" cy="30" r="10" fill="${c}" ${S2}/><circle cx="73" cy="30" r="10" fill="${c}" ${S2}/><circle cx="27" cy="30" r="5" fill="${s}"/><circle cx="73" cy="30" r="5" fill="${s}"/>`,
+  sheep:`<path d="M24 36c-10-2-14-12-8-18 5-4 12 0 10 6-1 3-5 3-5 0" fill="none" stroke="${OL}" stroke-width="6"/><path d="M24 36c-10-2-14-12-8-18 5-4 12 0 10 6-1 3-5 3-5 0" fill="none" stroke="${s}" stroke-width="3.4"/><path d="M76 36c10-2 14-12 8-18-5-4-12 0-10 6 1 3 5 3 5 0" fill="none" stroke="${OL}" stroke-width="6"/><path d="M76 36c10-2 14-12 8-18-5-4-12 0-10 6 1 3 5 3 5 0" fill="none" stroke="${s}" stroke-width="3.4"/>`}[P.ear];
+ const tuft=P.ear==='sheep'?`<path d="M34 30c0-6 5-9 9-7 2-5 10-5 12 0 4-2 9 1 9 7" fill="#fff" ${S2}/>`:'';
+ let eyes;
+ if(mood==='happy')eyes=`<path d="M33 55q6-7 12 0M55 55q6-7 12 0" fill="none" stroke="${OL}" stroke-width="3"/>`;
+ else eyes=[39,61].map(x=>`<ellipse cx="${x}" cy="55" rx="6" ry="7.5" fill="${OL}"/><ellipse cx="${x}" cy="58" rx="4.4" ry="3.6" fill="${P.eye}"/><circle cx="${x-2}" cy="52" r="2.4" fill="#fff"/><circle cx="${x+2.2}" cy="57.5" r="1.1" fill="#fff"/>`).join('')+(mood==='sad'?`<path d="M31 47l9-3M69 47l-9-3" stroke="${OL}" stroke-width="2.2"/>`:'');
+ const mouth=mood==='sad'?`<path d="M46 68q4-3 8 0" fill="none" stroke="${OL}" stroke-width="2.2"/>`:`<path d="M45 65q2.5 3 5 0q2.5 3 5 0" fill="none" stroke="${OL}" stroke-width="2.2"/>`;
+ return sv(`<path d="M30 82c-8-4-14-2-15 3 4 3 10 3 15 1zM70 82c8-4 14-2 15 3-4 3-10 3-15 1z" fill="#fff" ${S2}/>
+ ${ears}
+ <ellipse cx="50" cy="86" rx="17" ry="11" fill="${c}" ${S2}/><ellipse cx="50" cy="88" rx="9" ry="6" fill="#fff" opacity=".7"/>
+ <ellipse cx="41" cy="96" rx="6" ry="3.5" fill="${c}" ${S2}/><ellipse cx="59" cy="96" rx="6" ry="3.5" fill="${c}" ${S2}/>
+ <ellipse cx="50" cy="52" rx="31" ry="27" fill="${c}" ${S2}/>${tuft}
+ ${petGem(P.gem,P.gc)}${eyes}
+ <ellipse cx="30" cy="64" rx="5" ry="3" fill="#ffaac6" opacity=".85"/><ellipse cx="70" cy="64" rx="5" ry="3" fill="#ffaac6" opacity=".85"/>${mouth}
+ <path d="M86 20l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#ffd23e"/><path d="M12 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#ff9fc8"/>`,'0 0 100 100');
+}
+function guideSVG(mood){return petSVG((typeof S!=='undefined'&&S&&S.pet)?S.pet.id:'puff',mood);}
+
+/* ===== 消除引擎（純邏輯） ===== */
+const ROWS=8,COLS=8,NT=5;
+let TID=1;
+function mkTile(t,sp,q){return {id:TID++,t:t,sp:sp||'',q:!!q};}
+function newBoard(rng,fogN,qProb){
+ const b={g:[],fog:[],rng:rng||Math.random,qp:qProb||0};
+ for(let r=0;r<ROWS;r++){b.g.push([]);b.fog.push([]);for(let c=0;c<COLS;c++){
+  let t;do{t=Math.floor(b.rng()*NT);}while((c>=2&&b.g[r][c-1].t===t&&b.g[r][c-2].t===t)||(r>=2&&b.g[r-1][c].t===t&&b.g[r-2][c].t===t));
+  b.g[r].push(mkTile(t));b.fog[r].push(0);}}
+ // 迷霧放在下半部中間，形狀對稱
+ if(fogN){const cells=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)cells.push([r,c,Math.abs(r-4.6)*1.2+Math.abs(c-3.5)]);
+  cells.sort((a,b)=>a[2]-b[2]);for(let i=0;i<fogN&&i<cells.length;i++)b.fog[cells[i][0]][cells[i][1]]=1;}
+ if(!hasMoves(b))shuffle(b);
+ return b;
+}
+const inB=(r,c)=>r>=0&&r<ROWS&&c>=0&&c<COLS;
+function findGroups(b){
+ const g=b.g,runs=[];
+ for(let r=0;r<ROWS;r++){let c=0;while(c<COLS){const t=g[r][c]?g[r][c].t:-9;let e=c+1;while(e<COLS&&g[r][e]&&g[r][e].t===t&&t>=0)e++;if(t>=0&&e-c>=3){const cs=[];for(let k=c;k<e;k++)cs.push([r,k]);runs.push({d:'h',cs:cs});}c=e;}}
+ for(let c=0;c<COLS;c++){let r=0;while(r<ROWS){const t=g[r][c]?g[r][c].t:-9;let e=r+1;while(e<ROWS&&g[e][c]&&g[e][c].t===t&&t>=0)e++;if(t>=0&&e-r>=3){const cs=[];for(let k=r;k<e;k++)cs.push([k,c]);runs.push({d:'v',cs:cs});}r=e;}}
+ // 合併共用格子的連線（L、T形）
+ const groups=[];const used=new Array(runs.length).fill(false);
+ for(let i=0;i<runs.length;i++){if(used[i])continue;used[i]=true;const grp={runs:[runs[i]]};let changed=true;
+  while(changed){changed=false;for(let j=0;j<runs.length;j++){if(used[j])continue;
+   if(grp.runs.some(R=>R.cs.some(a=>runs[j].cs.some(b2=>a[0]===b2[0]&&a[1]===b2[1])))){used[j]=true;grp.runs.push(runs[j]);changed=true;}}}
+  const key={};grp.cells=[];grp.runs.forEach(R=>R.cs.forEach(p=>{const k=p[0]*COLS+p[1];if(!key[k]){key[k]=1;grp.cells.push(p);}}));
+  groups.push(grp);}
+ return groups;
+}
+// 計算一輪要清除的格子與要產生的特殊方塊
+function planClear(b,groups,focus){
+ const clear={},creates=[];
+ groups.forEach(G=>{
+  const maxLen=Math.max(...G.runs.map(R=>R.cs.length));
+  const hasH=G.runs.some(R=>R.d==='h'),hasV=G.runs.some(R=>R.d==='v');
+  let sp='';
+  if(maxLen>=5)sp='r';else if(hasH&&hasV)sp='b';else if(maxLen===4)sp=G.runs[0].d==='h'?'h':'v';
+  G.cells.forEach(p=>clear[p[0]*COLS+p[1]]=p);
+  if(sp){let at=null;
+   if(focus)for(const f of focus){if(G.cells.some(p=>p[0]===f[0]&&p[1]===f[1])){at=f;break;}}
+   if(!at){if(sp==='b'){// 交叉點
+     const cnt={};G.runs.forEach(R=>R.cs.forEach(p=>{const k=p[0]*COLS+p[1];cnt[k]=(cnt[k]||0)+1;}));
+     const k=Object.keys(cnt).find(k=>cnt[k]>1);at=k!==undefined?[Math.floor(k/COLS),k%COLS]:G.cells[0];}
+    else{const R=G.runs.reduce((a,x)=>x.cs.length>a.cs.length?x:a);at=R.cs[Math.floor(R.cs.length/2)];}}
+   const t0=b.g[at[0]][at[1]].t;
+   creates.push({r:at[0],c:at[1],tile:mkTile(sp==='r'?-1:t0,sp)});}
+ });
+ return {clear:clear,creates:creates};
+}
+function mostType(b){const n=new Array(NT).fill(0);b.g.forEach(row=>row.forEach(x=>{if(x&&x.t>=0)n[x.t]++;}));let m=0;for(let i=1;i<NT;i++)if(n[i]>n[m])m=i;return m;}
+// 展開特殊方塊的連鎖：回傳最終清除的格子
+function expand(b,clear,pre){
+ const out={},q=Object.values(clear).map(p=>p.slice()),seen={};
+ if(pre)pre.forEach(p=>q.push(p));
+ while(q.length){const p=q.shift();const r=p[0],c=p[1];if(!inB(r,c))continue;const k=r*COLS+c;if(out[k])continue;out[k]=[r,c];
+  const x=b.g[r][c];if(!x||!x.sp||seen[x.id]||p[2]==='keep')continue;seen[x.id]=1;
+  if(x.sp==='h')for(let i=0;i<COLS;i++)q.push([r,i]);
+  else if(x.sp==='v')for(let i=0;i<ROWS;i++)q.push([i,c]);
+  else if(x.sp==='b'){const R=x.big?2:1;for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++)q.push([r+i,c+j]);}
+  else if(x.sp==='r'){const t=x.target!==undefined?x.target:mostType(b);b.g.forEach((row,ri)=>row.forEach((y,ci)=>{if(y&&y.t===t)q.push([ri,ci]);}));}
+ }
+ return out;
+}
+// 執行清除：回傳統計
+function applyClear(b,cells,creates){
+ const res={got:new Array(NT).fill(0),fog:0,q:0,ids:[],n:0};
+ const keepAt={};(creates||[]).forEach(cr=>keepAt[cr.r*COLS+cr.c]=cr.tile);
+ Object.keys(cells).forEach(k=>{const r=Math.floor(k/COLS),c=k%COLS,x=b.g[r][c];if(!x)return;
+  if(x.t>=0)res.got[x.t]++;if(x.q)res.q++;res.ids.push(x.id);res.n++;
+  if(b.fog[r][c]>0){b.fog[r][c]--;res.fog++;}
+  b.g[r][c]=null;});
+ Object.keys(keepAt).forEach(k=>{const r=Math.floor(k/COLS),c=k%COLS;b.g[r][c]=keepAt[k];});
+ return res;
+}
+function gravity(b,spawnQ){
+ const moved=[],spawned=[];
+ for(let c=0;c<COLS;c++){let w=ROWS-1;
+  for(let r=ROWS-1;r>=0;r--){if(b.g[r][c]){if(w!==r){b.g[w][c]=b.g[r][c];b.g[r][c]=null;moved.push(b.g[w][c].id);}w--;}}
+  let k=0;for(let r=w;r>=0;r--){k++;const q=spawnQ&&spawnQ();const t=mkTile(Math.floor(b.rng()*NT),'',q);t.from=-k;b.g[r][c]=t;spawned.push(t.id);}}
+ return {moved:moved,spawned:spawned};
+}
+function swapCells(b,a,c){const t=b.g[a[0]][a[1]];b.g[a[0]][a[1]]=b.g[c[0]][c[1]];b.g[c[0]][c[1]]=t;}
+function wouldMatch(b,a,c){swapCells(b,a,c);const ok=findGroups(b).length>0;swapCells(b,a,c);return ok;}
+function isComboSwap(b,a,c){const x=b.g[a[0]][a[1]],y=b.g[c[0]][c[1]];return !!(x&&y&&((x.sp==='r'||y.sp==='r')||(x.sp&&y.sp)));}
+function hasMoves(b){for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){for(const d of [[0,1],[1,0]]){const r2=r+d[0],c2=c+d[1];if(!inB(r2,c2))continue;if(isComboSwap(b,[r,c],[r2,c2])||wouldMatch(b,[r,c],[r2,c2]))return [[r,c],[r2,c2]];}}return null;}
+function shuffle(b){let tries=0;
+ do{const ts=[];b.g.forEach(row=>row.forEach(x=>{if(x&&!x.sp)ts.push(x.t);}));
+  for(let i=ts.length-1;i>0;i--){const j=Math.floor(b.rng()*(i+1));[ts[i],ts[j]]=[ts[j],ts[i]];}
+  let k=0;b.g.forEach(row=>row.forEach(x=>{if(x&&!x.sp)x.t=ts[k++];}));tries++;
+  if(tries>60){b.g.forEach(row=>row.forEach(x=>{if(x&&!x.sp)x.t=Math.floor(b.rng()*NT);}));}
+ }while((findGroups(b).length||!hasMoves(b))&&tries<200);
+}
+// 特殊組合交換：回傳首輪要清除的格子
+function comboCells(b,a,c){
+ const x=b.g[a[0]][a[1]],y=b.g[c[0]][c[1]];const cells={};const add=(r,cc)=>{if(inB(r,cc))cells[r*COLS+cc]=[r,cc];};
+ if(x.sp==='r'&&y.sp==='r'){for(let r=0;r<ROWS;r++)for(let cc=0;cc<COLS;cc++)add(r,cc);return cells;}
+ if(x.sp==='r'||y.sp==='r'){const R=x.sp==='r'?x:y,O=x.sp==='r'?y:x,rp=x.sp==='r'?c:a;// rp 是另一顆（交換後位置）
+  const t=O.t;R.target=t;
+  b.g.forEach((row,ri)=>row.forEach((z,ci)=>{if(z&&z.t===t){if(O.sp&&!z.sp){z.sp=(O.sp==='b')?'b':(b.rng()<.5?'h':'v');}add(ri,ci);}}));
+  add(a[0],a[1]);add(c[0],c[1]);R.sp='';return cells;}
+ // 兩顆特殊
+ const sp=[x.sp,y.sp].sort().join('');
+ x.sp='';y.sp='';
+ if(sp==='bb'){for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)add(c[0]+i,c[1]+j);}
+ else if(sp.includes('b')){for(let i=-1;i<=1;i++){for(let k=0;k<COLS;k++)add(c[0]+i,k);for(let k=0;k<ROWS;k++)add(k,c[1]+i);}}
+ else{for(let k=0;k<COLS;k++)add(c[0],k);for(let k=0;k<ROWS;k++)add(k,c[1]);}
+ return cells;
+}
+function cloneBoard(b){return {g:b.g.map(r=>r.map(x=>x?Object.assign({},x):null)),fog:b.fog.map(r=>r.slice()),rng:Math.random,qp:0};}
+if(typeof module!=='undefined')module.exports={ROWS,COLS,NT,newBoard,findGroups,planClear,expand,applyClear,gravity,swapCells,wouldMatch,isComboSwap,hasMoves,shuffle,comboCells,cloneBoard,mostType};
+
+/* ===== 存檔 ===== */
+const SKEY='lucygame_sci1-save';
+let S;
+function defS(){return {v:1,prog:{},mats:{},tools:{},known:{},miss:{},guard:{},seenAct:{},stat:{q:0,ok:0},mute:false,tut:false,pet:null};}
+function load(){try{S=JSON.parse(localStorage.getItem(SKEY))||defS();}catch(e){S=defS();}const d=defS();for(const k in d)if(S[k]===undefined)S[k]=d[k];}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+function prog(isl,tier){const k=isl+'_'+tier;if(!S.prog[k])S.prog[k]=new Array(9).fill(0);return S.prog[k];}
+function tierOpen(isl,t){if(t===0)return true;return prog(isl,t-1).every(x=>x>0);}
+function lvOpen(isl,t,i){if(!tierOpen(isl,t))return false;return i===0||prog(isl,t)[i-1]>0;}
+function islStars(isl){let n=0;for(let t=0;t<3;t++)n+=prog(isl,t).reduce((a,b)=>a+b,0);return n;}
+
+/* ===== 音效（無語音） ===== */
+let AC=null;
+function au(){if(S.mute)return null;try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,delay){const a=au();if(!a)return;const t=a.currentTime+(delay||0);const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);}
+const SFX={
+ pop:n=>tone(520+Math.min(n,8)*70,.12,'triangle',.1),
+ swap:()=>tone(330,.07,'sine',.06),
+ bad:()=>{tone(220,.12,'square',.05);tone(180,.14,'square',.05,.1);},
+ sp:()=>{[660,880,1100].forEach((f,i)=>tone(f,.15,'triangle',.08,i*.05));},
+ ok:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.18,'sine',.1,i*.08));},
+ no:()=>{tone(300,.2,'sine',.08);tone(240,.25,'sine',.08,.15);},
+ win:()=>{[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.1,i*.11));},
+ craft:()=>{[392,523,659,784,1046,1318].forEach((f,i)=>tone(f,.2,'sine',.09,i*.07));}
+};
+
+/* ===== 共用 ===== */
+const $=s=>document.querySelector(s);
+const app=()=>$('#app');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ov(html,cls){closeOv();const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="box ${cls||''}">${html}</div>`;document.body.appendChild(d);return d;}
+function closeOv(){const o=$('#ov');if(o)o.remove();}
+function tileSVG(k,t){return sv(TILE_ART[ISLANDS[k].id][t]);}
+function starsHTML(n,cls){return `<div class="${cls||'st'}">${[0,1,2].map(i=>`<i class="${i<n?'on':''}">${ICON.star(i<n)}</i>`).join('')}</div>`;}
+function topBar(title,back){return `<div class="top"><button class="ib" onclick="${back}">${ICON.back}</button><h2>${title}</h2><button class="ib" onclick="toggleMute()" id="mut">${muteIcon()}</button></div>`;}
+function muteIcon(){return sv(`<path d="M8 18h8l10-8v28l-10-8H8z" fill="#ffe14a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>`+(S.mute?`<path d="M32 18l10 12M42 18L32 30" stroke="${OL}" stroke-width="3"/>`:`<path d="M32 17c4 4 4 10 0 14M37 12c7 7 7 17 0 24" fill="none" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`));}
+function toggleMute(){S.mute=!S.mute;save();const m=$('#mut');if(m)m.innerHTML=muteIcon();}
+
+/* ===== 首頁 ===== */
+function home(){G=null;if(!S.pet){petScr(true);return;}app().innerHTML=`
+ <div class="top"><span style="flex:1"></span><button class="ib" onclick="toggleMute()" id="mut">${muteIcon()}</button></div>
+ <div class="title"><h1>自然魔法消消樂</h1><p>康軒三上自然・Lucy 的魔法冒險</p></div>
+ <div class="guide" onclick="petScr()">${guideSVG('happy')}</div><div class="petname" onclick="petScr()">${esc(S.pet.name)}<small>換夥伴／改名字</small></div>
+ <div class="homebtns">
+  <button class="btn pk" onclick="mapScr()"><i>${ICON.star(true)}</i>開始冒險</button>
+  <button class="btn pp" onclick="craftScr()"><i>${ICON.pot}</i>寶物合成工坊</button>
+  <button class="btn yl" onclick="bookScr()"><i>${ICON.book}</i>魔法知識書</button>
+  <button class="btn bl" onclick="tut()"><i>${ICON.q}</i>怎麼玩</button>
+  <button class="btn" onclick="parentScr()"><i>${ICON.gear}</i>家長區</button>
+ </div>`;
+ if(!S.tut)tut();
+}
+/* ===== 教學（文字＋圖，無語音） ===== */
+const TUT=[
+ {h:'歡迎來到魔法群島！',get p(){return `我是${esc(S.pet?S.pet.name:'')}！四座島嶼被迷霧包圍了，我們一起用自然魔法把迷霧趕走吧！`;},pic:()=>`<i style="width:110px;height:100px">${guideSVG('happy')}</i>`},
+ {h:'交換方塊',p:'用手指把方塊往旁邊<b>滑一下</b>，或是先點一顆、再點旁邊一顆，就能交換。<br>排成<b>三個一樣</b>就會消除！',pic:()=>[3,3,1,3].map((t,i)=>`<i style="background:${TILE_BG[t]}">${tileSVG(0,t)}</i>`).join('')},
+ {h:'魔法方塊',p:'排成<b>四個</b>→ 會變成條紋方塊，可以消掉一整排。<br>排成<b>L形或T形</b>→ 會變成發光炸彈。<br>排成<b>五個</b>→ 會變成彩虹球，跟任何方塊交換就能消掉同一種！',pic:()=>`<i class="sp-h" style="background:${TILE_BG[0]}"><span class="in" style="display:block;position:absolute;inset:0;border-radius:10px">${tileSVG(0,0)}</span></i><i class="sp-b"><span class="in" style="display:block;position:absolute;inset:0;border-radius:10px;background:${TILE_BG[2]}">${tileSVG(0,2)}</span></i><i class="sp-r"><span class="in" style="display:block;position:absolute;inset:0;border-radius:10px"></span></i>`},
+ {h:'問號方塊',p:'看到頭上有<b>黃色問號</b>的方塊，把它消掉就會出現一題自然題目。<br>答對可以<b>多2步</b>，還會送你一顆魔法方塊！',pic:()=>`<i style="width:54px;height:54px">${ICON.q}</i>`},
+ {h:'完成任務',p:'每一關上方會寫要收集的方塊數量，有的關卡還要清掉<b>迷霧格子</b>（在迷霧上消除方塊就能清掉）。在步數用完前完成就過關！',pic:()=>`<i class="fogi" style="width:44px;height:44px"></i><i style="background:${TILE_BG[3]}">${tileSVG(0,3)}</i>`},
+ {h:'三種難度',p:'每座島先挑戰<b>見習</b>，步數用完還能答題換步數。<br>見習9關全破，就能挑戰<b>進階</b>和<b>大師</b>：步數變少，用完就要重新挑戰！',pic:()=>[1,1,1].map(()=>`<i>${ICON.star(true)}</i>`).join('')},
+ {h:'寶物合成',p:'每次過關都能得到寶物。把寶物放進<b>合成鍋</b>，試試看哪些搭配能做出厲害的魔法道具，在關卡裡幫你過關！',pic:()=>['seed','magnet','star'].map(m=>`<i>${sv(MAT_ART[m])}</i>`).join('')+`<i style="width:54px;height:54px">${ICON.pot}</i>`}
+];
+let tutI=0;
+function tut(){tutI=0;tutDraw();}
+function tutDraw(){const T=TUT[tutI];const last=tutI===TUT.length-1;
+ const o=$('#ov');const html=`<div class="tut"><h2>${T.h}</h2><div class="pic">${T.pic()}</div><p>${T.p}</p><div class="dots">${TUT.map((_,i)=>`<i class="${i===tutI?'on':''}"></i>`).join('')}</div></div>
+ <div class="btns">${tutI>0?`<button class="btn sm" onclick="tutI--;tutDraw()">上一頁</button>`:''}<button class="btn ${last?'pk':'yl'}" onclick="${last?'S.tut=true;save();closeOv()':'tutI++;tutDraw()'}">${last?'出發冒險！':'下一頁'}</button></div>`;
+ if(o&&o.querySelector('.tut'))o.querySelector('.box').innerHTML=html;else ov(html);}
+
+/* ===== 選夥伴 ===== */
+let petSel=null;
+function petScr(first){G=null;petSel=S.pet?S.pet.id:null;
+ app().innerHTML=(first?`<div class="title"><h1 style="font-size:26px">選一個魔法夥伴</h1><p>牠會陪你一起冒險喔！</p></div>`:topBar('我的魔法夥伴','home()'))+`
+ <div class="pets">${PETS.map(P=>`<button class="pet ${petSel===P.id?'on':''}" onclick="petPick('${P.id}')" style="background:${P.c}"><i>${petSVG(P.id,petSel===P.id?'happy':'')}</i><b>${P.n}</b><small>${P.d}</small></button>`).join('')}</div>
+ <div class="card" style="margin-top:12px;text-align:center" id="nameBox">${petSel?nameBoxHTML(first):'<b>點一隻你喜歡的夥伴</b>'}</div>`;}
+function nameBoxHTML(first){const P=PETS.find(p=>p.id===petSel);const cur=S.pet&&S.pet.id===petSel?S.pet.name:P.def;
+ return `<b>幫${P.n}取個名字吧</b><input id="pname" maxlength="8" value="${esc(cur)}" style="display:block;width:80%;margin:10px auto;font-size:22px;text-align:center;border:2.5px solid ${OL};border-radius:14px;padding:8px;font-family:inherit;font-weight:800">
+ <div class="btns" style="position:static;margin:0;padding:0"><button class="btn pk" onclick="petOK(${first?1:0})">決定了！</button></div>`;}
+function petPick(id){petSel=id;SFX.swap();const first=!S.pet;
+ document.querySelectorAll('.pet').forEach((b,i)=>{const on=PETS[i].id===id;b.classList.toggle('on',on);b.querySelector('i').innerHTML=petSVG(PETS[i].id,on?'happy':'');});
+ $('#nameBox').innerHTML=nameBoxHTML(first);}
+function petOK(first){const n=($('#pname').value||'').trim()||PETS.find(p=>p.id===petSel).def;S.pet={id:petSel,name:n.slice(0,8)};save();SFX.ok();home();}
+
+/* ===== 地圖 ===== */
+function mapScr(){G=null;app().innerHTML=topBar('魔法群島地圖','home()')+ISLANDS.map((I,k)=>{
+  const st=islStars(I.id),aw=!!S.guard[I.id];
+  return `<div class="card isl" onclick="islScr(${k})" style="background:${I.bg}">
+  <div class="pic">${islandSVG(k)}</div><div style="flex:1"><b>${I.name}</b><small>${I.unit}</small>
+  <div class="row" style="margin-top:4px;font-weight:800;font-size:14px"><i style="width:20px;height:20px">${ICON.star(true)}</i>${st} / 81</div>
+  <div class="prog"><i style="width:${st/81*100}%"></i></div></div>
+  <div class="gd" title="${I.guard}">${guardSVG(k,aw)}</div></div>`;}).join('')
+ +`<p style="text-align:center;font-weight:700;color:#8a7a9c">完成一座島的見習第9關，就能喚醒守護精靈！</p>`;}
+let curTier={};
+function islScr(k){G=null;const I=ISLANDS[k];let t=curTier[I.id]||0;if(!tierOpen(I.id,t))t=0;curTier[I.id]=t;
+ const P=prog(I.id,t);let cur=P.findIndex(x=>x===0);
+ app().innerHTML=topBar(I.name,'mapScr()')+`
+ <div class="tiers">${TIERS.map((T,i)=>`<button class="${i===t?'on':''} ${tierOpen(I.id,i)?'':'lz'}" onclick="setTier(${k},${i})">${T.n}</button>`).join('')}</div>
+ <p style="margin:0 0 10px;font-weight:700;color:#8a7a9c;text-align:center;font-size:14px">${TIERS[t].desc}</p>
+ ${I.acts.map((A,a)=>`<div class="act card"><h3>活動${a+1}　${A.name}</h3><div class="lvls">${[0,1,2].map(j=>{const i=a*3+j,op=lvOpen(I.id,t,i);
+  return `<button class="lv ${op?'':'lz'} ${i===8?'boss':''} ${i===cur&&op?'cur':''}" ${op?`onclick="intro(${k},${t},${i})"`:''} style="${op?`background:${i===8?'#ffeef7':I.bg}`:''}">${op?`${i+1}${starsHTML(P[i])}`:`<span class="lk">${ICON.lock}</span>`}</button>`;}).join('')}</div></div>`).join('')}`;}
+function setTier(k,t){const I=ISLANDS[k];if(!tierOpen(I.id,t)){ov(`<h2>還沒開放</h2><p>先把「${TIERS[t-1].n}」的9關全部過關，就能挑戰「${TIERS[t].n}」囉！</p><div class="btns"><button class="btn yl" onclick="closeOv()">好的</button></div>`);return;}curTier[I.id]=t;islScr(k);}
+
+/* ===== 關卡介紹 ===== */
+function lvMoves(i,t){return Math.round(LEVELS[i].m*TIERS[t].mul);}
+function intro(k,t,i){const I=ISLANDS[k],L=LEVELS[i],A=I.acts[Math.floor(i/3)];
+ const fact=A.facts[(i%3+(t*2))%A.facts.length];
+ S.seenAct[I.id+'_'+Math.floor(i/3)]=1;save();
+ ov(`<h2>${I.name}　第 ${i+1} 關</h2><div style="font-weight:800;color:#8a7a9c">${TIERS[t].n}・${lvMoves(i,t)} 步</div>
+ <div class="goals card" style="margin:10px 0;border-radius:16px">${L.g.map(g=>`<div class="gl"><i style="background:${TILE_BG[g[0]]};border-radius:9px">${tileSVG(k,g[0])}</i>${g[1]}</div>`).join('')}${L.fog?`<div class="gl"><i class="fogi"></i>${L.fog}</div>`:''}</div>
+ <div class="fact"><b>魔法小知識</b><br>${fact}</div>
+ <div class="btns"><button class="btn sm" onclick="closeOv()">回去</button><button class="btn pk" onclick="closeOv();startLv(${k},${t},${i})">開始！</button></div>`);}
+
+/* ===== 遊戲 ===== */
+let G=null;
+function startLv(k,t,i){closeOv();const I=ISLANDS[k],L=LEVELS[i];
+ G={k:k,t:t,i:i,isl:I.id,moves:lvMoves(i,t),max:lvMoves(i,t),need:L.g.map(g=>({t:g[0],n:g[1],left:g[1]})),fog:L.fog||0,fogLeft:L.fog||0,
+  busy:false,sel:null,mode:null,pick:[],rescue:TIERS[t].rescue,qSince:0,askedQ:{},combo:0,over:false};
+ TIDreset();
+ G.b=newBoard(Math.random,G.fog);
+ // 開局放一顆問號方塊
+ placeQ();
+ drawGame();
+ hintTimer();
+}
+function TIDreset(){}
+function placeQ(){const c=[];G.b.g.forEach((row,r)=>row.forEach((x,cc)=>{if(x&&!x.sp&&!x.q)c.push(x);}));if(c.length){c[Math.floor(Math.random()*c.length)].q=true;}G.qSince=0;}
+function qOnBoard(){return G.b.g.some(row=>row.some(x=>x&&x.q));}
+function spawnQ(){if(!G||qOnBoard())return false;if(G.qSince>=3&&Math.random()<.25){G.qSince=0;G._q=true;return true;}return false;}
+let CS=40;
+function drawGame(){const I=ISLANDS[G.k];
+ const W=Math.min(window.innerWidth-28,470);CS=Math.floor((W-6)/COLS);
+ app().innerHTML=`<div class="hud"><button class="ib" onclick="quitLv()" style="align-self:center">${ICON.back}</button>
+ <div class="mv card" id="mv"><small>剩下步數</small><b>${G.moves}</b></div><div class="goals card" id="goals"></div></div>
+ <div id="board" style="width:${CS*COLS+6}px;height:${CS*ROWS+6}px;background:${I.bg}"></div>
+ <div class="tip" id="tip">${TOOLS.some(T=>T.use!=='quiz'&&S.tools[T.id])?'下面的道具可以幫忙：先點道具，再點方塊':`${TIERS[G.t].n}・第 ${G.i+1} 關`}</div><div class="tools" id="tools"></div>`;
+ const bd=$('#board');let bg='';
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const st=`left:${c*CS+3+2}px;top:${r*CS+3+2}px;width:${CS-4}px;height:${CS-4}px`;bg+=`<div class="cellbg" style="${st}"></div><div class="fg" data-f="${r}_${c}" style="${st}"></div>`;}
+ bd.innerHTML=bg;
+ drawFog();syncTiles(true);drawHud();drawTools();bindBoard();}
+function drawFog(){document.querySelectorAll('.fg').forEach(el=>{const p=el.dataset.f.split('_');el.classList.toggle('f1',G.b.fog[+p[0]][+p[1]]>0);});}
+function drawHud(){const mv=$('#mv');if(!mv)return;mv.querySelector('b').textContent=G.moves;mv.classList.toggle('low',G.moves<=3);
+ $('#goals').innerHTML=G.need.map(g=>`<div class="gl ${g.left?'':'done'}"><i style="background:${TILE_BG[g.t]};border-radius:9px">${tileSVG(G.k,g.t)}</i>${g.left?g.left:'✓'}</div>`).join('')+(G.fog?`<div class="gl ${G.fogLeft?'':'done'}"><i class="fogi"></i>${G.fogLeft?G.fogLeft:'✓'}</div>`:'');}
+function tileHTML(x){const art=x.sp==='r'?sv(`<circle cx="24" cy="24" r="11" fill="#fff" opacity=".9" stroke="${OL}" stroke-width="2.2"/><path d="M24 15l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#ffd23e" stroke="${OL}" stroke-width="1.6"/>`):tileSVG(G.k,x.t);
+ return `<div class="in" style="background:${x.sp==='r'?'':TILE_BG[x.t]}">${art}</div>${x.q?`<span class="qb">${ICON.q}</span>`:''}`;}
+const pos=(r,c)=>`translate(${c*CS+3}px,${r*CS+3}px)`;
+function syncTiles(first){const bd=$('#board');if(!bd)return;const seen={};
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const x=G.b.g[r][c];if(!x)continue;seen[x.id]=1;
+  let el=bd.querySelector(`.tile[data-id="${x.id}"]`);
+  const cls='tile'+(x.sp?' sp-'+x.sp:'');
+  if(!el){el=document.createElement('div');el.dataset.id=x.id;el.style.width=el.style.height=CS+'px';
+   el.className=cls;el.innerHTML=tileHTML(x);el._k=x.sp+'|'+x.t+'|'+x.q;
+   const fr=first?r:(x.from!==undefined?x.from:-1);el.style.transform=pos(fr,c);el.style.transition='none';bd.appendChild(el);
+   el.getBoundingClientRect();el.style.transition='';if(!first)el.classList.add('drop');}
+  else{const kk=x.sp+'|'+x.t+'|'+x.q;if(el._k!==kk){el._k=kk;el.className=cls;el.innerHTML=tileHTML(x);}}
+  delete x.from;
+  el.style.transform=pos(r,c);el.dataset.r=r;el.dataset.c=c;el.classList.toggle('sel',!!(G.sel&&G.sel[0]===r&&G.sel[1]===c)||G.pick.some(p=>p[0]===r&&p[1]===c));}
+ bd.querySelectorAll('.tile').forEach(el=>{if(!seen[el.dataset.id])el.remove();});
+}
+function bindBoard(){const bd=$('#board');let st=null;
+ const cellAt=e=>{const R=bd.getBoundingClientRect();const c=Math.floor((e.clientX-R.left-3)/CS),r=Math.floor((e.clientY-R.top-3)/CS);return inB(r,c)?[r,c]:null;};
+ bd.onpointerdown=e=>{au();const p=cellAt(e);if(!p)return;st={p:p,x:e.clientX,y:e.clientY,done:false};};
+ bd.onpointermove=e=>{if(!st||st.done||G.mode)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.max(Math.abs(dx),Math.abs(dy))<CS*.38)return;
+  st.done=true;const d=Math.abs(dx)>Math.abs(dy)?[0,Math.sign(dx)]:[Math.sign(dy),0];const q=[st.p[0]+d[0],st.p[1]+d[1]];G.sel=null;if(inB(q[0],q[1]))trySwap(st.p,q);};
+ bd.onpointerup=e=>{if(!st)return;const s=st;st=null;if(s.done)return;tapCell(s.p);};
+ bd.onpointercancel=()=>{st=null;};
+}
+function tapCell(p){if(G.busy||G.over)return;
+ if(G.mode){toolTap(p);return;}
+ if(!G.sel){G.sel=p;syncTiles();SFX.swap();return;}
+ const s=G.sel;G.sel=null;
+ if(s[0]===p[0]&&s[1]===p[1]){syncTiles();return;}
+ if(Math.abs(s[0]-p[0])+Math.abs(s[1]-p[1])===1)trySwap(s,p);else{G.sel=p;syncTiles();}}
+let hintT=null;
+function hintTimer(){clearTimeout(hintT);hintT=setTimeout(()=>{if(!G||G.busy||G.over||!$('#board'))return;const m=hasMoves(G.b);if(!m)return;m.forEach(p=>{const x=G.b.g[p[0]][p[1]];const el=x&&document.querySelector(`.tile[data-id="${x.id}"]`);if(el){el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),1600);}});hintTimer();},7000);}
+async function trySwap(a,c){if(G.busy||G.over||G.moves<=0)return;G.busy=true;clearTimeout(hintT);
+ const combo=isComboSwap(G.b,a,c);
+ swapCells(G.b,a,c);SFX.swap();syncTiles();await sleep(210);
+ if(!combo&&!findGroups(G.b).length){swapCells(G.b,a,c);syncTiles();SFX.bad();await sleep(220);G.busy=false;hintTimer();return;}
+ G.moves--;G.qSince++;drawHud();G.combo=0;
+ if(combo){const cells=comboCells(G.b,a,c);SFX.sp();await blast(cells,[]);await fall();}
+ await cascade([a,c]);
+ await afterMove();
+}
+async function cascade(focus){
+ for(let n=0;n<60;n++){const gs=findGroups(G.b);if(!gs.length)break;
+  const p=planClear(G.b,gs,focus);focus=null;await blast(p.clear,p.creates);await fall();}
+}
+async function blast(cells,creates){
+ const ex=expand(G.b,cells);const bd=$('#board');
+ // 特效
+ Object.values(ex).forEach(p=>{const x=G.b.g[p[0]][p[1]];if(!x||!x.sp)return;
+  if(x.sp==='h')fx('flash',{left:3,top:p[0]*CS+3,width:CS*COLS,height:CS});
+  else if(x.sp==='v')fx('flash',{left:p[1]*CS+3,top:3,width:CS,height:CS*ROWS});
+  else if(x.sp==='b'){const R=x.big?2.5:1.5;fx('boom',{left:(p[1]+.5-R)*CS+3,top:(p[0]+.5-R)*CS+3,width:CS*R*2,height:CS*R*2});}
+  else if(x.sp==='r')fx('flash',{left:3,top:3,width:CS*COLS,height:CS*ROWS});});
+ const keep={};creates.forEach(cr=>keep[cr.r*COLS+cr.c]=1);
+ Object.keys(ex).forEach(k=>{const p=ex[k],x=G.b.g[p[0]][p[1]];if(!x)return;const el=bd&&bd.querySelector(`.tile[data-id="${x.id}"]`);if(el)el.classList.add('pop');});
+ G.combo++;SFX.pop(G.combo);if(creates.length)setTimeout(SFX.sp,120);
+ await sleep(200);
+ creates.forEach(cr=>cr.tile.from=cr.r);
+ const res=applyClear(G.b,ex,creates);
+ res.got.forEach((v,t)=>{G.need.forEach(g=>{if(g.t===t)g.left=Math.max(0,g.left-v);});});
+ G.fogLeft=Math.max(0,G.fogLeft-res.fog);G.pendQ=(G.pendQ||0)+res.q;
+ drawFog();drawHud();syncTiles();
+ if(G.combo===3)praise('好棒！');else if(G.combo===5)praise('太厲害了！');else if(G.combo===7)praise('魔法大爆發！');
+}
+function fx(cls,o){const bd=$('#board');if(!bd)return;const d=document.createElement('div');d.className=cls;Object.assign(d.style,{left:o.left+'px',top:o.top+'px',width:o.width+'px',height:o.height+'px'});bd.appendChild(d);setTimeout(()=>d.remove(),450);}
+function praise(t){const bd=$('#board');if(!bd)return;const d=document.createElement('div');d.className='praise';d.textContent=t;bd.appendChild(d);setTimeout(()=>d.remove(),1000);}
+async function fall(){gravity(G.b,spawnQ);syncTiles();await sleep(300);}
+function goalDone(){return G.need.every(g=>g.left===0)&&G.fogLeft===0;}
+async function afterMove(){
+ if(!hasMoves(G.b)){$('#tip').textContent='沒有可以消的了，重新排列！';await sleep(500);shuffle(G.b);syncTiles();await sleep(350);}
+ if(!goalDone()&&G.pendQ>0){G.pendQ=0;G.busy=true;await askQ('tile');}
+ G.pendQ=0;
+ if(goalDone()){G.over=true;await sleep(300);win();return;}
+ if(G.moves<=0){G.over=true;await sleep(300);lose();return;}
+ G.busy=false;hintTimer();
+}
+function quitLv(){ov(`<h2>要離開這一關嗎？</h2><p>離開後這一關的進度不會保存。</p><div class="btns"><button class="btn sm" onclick="closeOv()">繼續玩</button><button class="btn pk" onclick="closeOv();clearTimeout(hintT);islScr(G.k)">離開</button></div>`);}
+
+/* ===== 題目 ===== */
+function pickQ(){const I=ISLANDS[G.k],a=Math.floor(G.i/3);
+ const pool=[];I.acts.forEach((A,ai)=>{if(ai>a)return;A.q.forEach((q,qi)=>{const key=G.k+'-'+ai+'-'+qi;if(G.askedQ[key])return;
+  let w=ai===a?3:1;if(S.miss[key])w+=4;pool.push({key:key,q:q,w:w,a:ai});});});
+ if(!pool.length){G.askedQ={};return pickQ();}
+ let tot=pool.reduce((s,x)=>s+x.w,0),r=Math.random()*tot;for(const x of pool){r-=x.w;if(r<=0)return x;}return pool[0];}
+let QC=null;
+function askQ(why){return new Promise(res=>{const P=pickQ();G.askedQ[P.key]=1;
+ const q=P.q;let order=q[1].map((_,i)=>i);if(q[1]!==TF)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ QC={P:P,order:order,res:res,why:why,done:false};
+ const g=S.tools.glasses||0;
+ ov(`<div class="qbox"><div class="row" style="justify-content:center;gap:6px;font-weight:900;color:#b07a00"><i style="width:28px;height:28px">${ICON.q}</i>${why==='rescue'?'救援魔法題':'魔法問答'}</div>
+ <div class="qq">${esc(q[0])}</div><div class="opts ${q[1]===TF?'tf':''}" id="opts">${order.map(i=>`<button class="opt" data-i="${i}" onclick="ansQ(${i})">${esc(q[1][i])}</button>`).join('')}</div>
+ ${g&&q[1]!==TF?`<div class="btns" id="gbtn" style="position:static;margin:10px 0 0;padding:0"><button class="btn sm bl" onclick="useGlasses()"><span class="row"><i style="width:26px;height:26px;display:block">${sv(TOOL_ART.glasses)}</i>用智慧眼鏡（剩${g}）</span></button></div>`:''}
+ <div id="qfb"></div></div>`,'qb2');});}
+function useGlasses(){if(!QC||QC.done||!(S.tools.glasses>0))return;S.tools.glasses--;save();const q=QC.P.q;let wrong=q[1].map((_,i)=>i).filter(i=>i!==q[2]);
+ wrong.sort(()=>Math.random()-.5).slice(0,2).forEach(i=>{const b=document.querySelector(`.opt[data-i="${i}"]`);if(b)b.classList.add('gone');});const gb=$('#gbtn');if(gb)gb.remove();SFX.sp();}
+function ansQ(i){if(!QC||QC.done)return;QC.done=true;const q=QC.P.q,ok=i===q[2];S.stat.q++;
+ document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===i)b.classList.add('no');});
+ const gb=$('#gbtn');if(gb)gb.remove();
+ if(ok){S.stat.ok++;SFX.ok();if(S.miss[QC.P.key]){S.miss[QC.P.key]--;if(S.miss[QC.P.key]<=0)delete S.miss[QC.P.key];}}
+ else{SFX.no();S.miss[QC.P.key]=(S.miss[QC.P.key]||0)+1;}
+ save();
+ let rw='';
+ if(QC.why==='tile')rw=ok?'答對了！獲得 <b>+2步</b> 和一顆魔法方塊！':'沒關係，記住答案，下次就會了！';
+ else rw=ok?'答對了！獲得 <b>+5步</b>，繼續加油！':(G.rescue>0?'答錯了，還可以再試一題喔！':'答錯了⋯⋯');
+ $('#qfb').innerHTML=`<div class="exp"><b style="color:${ok?'#3f8a3a':'#d0405a'}">${ok?'答對了！':'正確答案是：'+esc(q[1][q[2]])}</b><br>${esc(q[3])}</div><p style="font-weight:800">${rw}</p><div class="btns"><button class="btn ${ok?'gr':'yl'}" onclick="qNext(${ok})">繼續</button></div>`;
+ $('#qfb').scrollIntoView({block:'nearest'});
+}
+async function qNext(ok){closeOv();const r=QC.res,why=QC.why;QC=null;
+ if(why==='tile'&&ok){G.moves+=2;drawHud();
+  const c=[];G.b.g.forEach((row,ri)=>row.forEach((x,ci)=>{if(x&&!x.sp)c.push(x);}));
+  if(c.length){const x=c[Math.floor(Math.random()*c.length)];x.sp=['h','v','b'][Math.floor(Math.random()*3)];syncTiles();SFX.sp();}
+  await sleep(250);}
+ r(ok);}
+
+/* ===== 勝負 ===== */
+function starsFor(){const f=G.moves/G.max;return f>=.3?3:f>=.12?2:1;}
+function win(){clearTimeout(hintT);SFX.win();
+ const I=ISLANDS[G.k],P=prog(I.id,G.t),st=starsFor(),first=P[G.i]===0,prevSt=P[G.i];
+ P[G.i]=Math.max(P[G.i],st);
+ const loot={};const add=(m,n)=>{loot[m]=(loot[m]||0)+n;S.mats[m]=(S.mats[m]||0)+n;};
+ if(first){I.mats.forEach(m=>add(m,1));add(I.mats[Math.floor(Math.random()*2)],G.t);if(G.i===8)add(I.mats[0],1),add(I.mats[1],1);}
+ else add(I.mats[Math.floor(Math.random()*2)],1);
+ if(st===3&&prevSt<3)add('star',1);
+ let extra='';
+ if(G.t===0&&G.i===8&&!S.guard[I.id]){S.guard[I.id]=1;add('star',2);extra=`<div style="width:90px;margin:4px auto">${guardSVG(G.k,true)}</div><p><b>${I.guard}</b>醒來了！送你 2 顆星星砂！</p>`;}
+ let tierMsg='';if(G.i===8&&G.t<2&&first)tierMsg=`<p style="color:#7f4aa3;font-weight:900">「${TIERS[G.t+1].n}」難度開放了！</p>`;
+ save();
+ const nextOk=G.i<8;
+ ov(`<h2>過關成功！</h2>${starsHTML(st,'stars')}<div style="width:100px;margin:0 auto">${guideSVG('happy')}</div><p style="margin:0;font-weight:800">${esc(S.pet.name)}：「你好厲害！」</p>${extra}
+ <div style="font-weight:900">獲得寶物</div><div class="loot">${Object.keys(loot).map(m=>`<div><i>${sv(MAT_ART[m])}</i>${MATS[m].n} ×${loot[m]}</div>`).join('')}</div>${tierMsg}
+ <div class="btns"><button class="btn sm" onclick="closeOv();islScr(${G.k})">回島嶼</button><button class="btn sm pp" onclick="closeOv();craftScr()">去合成</button>${nextOk?`<button class="btn pk" onclick="closeOv();intro(${G.k},${G.t},${G.i+1})">下一關</button>`:''}</div>`);}
+function lose(){clearTimeout(hintT);const h=S.tools.hourglass||0;
+ const canR=G.rescue>0;
+ ov(`<h2>步數用完了！</h2><div style="width:90px;margin:0 auto">${guideSVG('sad')}</div><p style="margin:0;font-weight:800">${esc(S.pet.name)}：「差一點點，再試一次！」</p>
+ <p>${G.need.filter(g=>g.left).map(g=>`還差 ${g.left} 個`).join('、')}${G.fogLeft?`${G.need.some(g=>g.left)?'、':''}還有 ${G.fogLeft} 格迷霧`:''}</p>
+ ${canR?`<p>答對救援題可以 <b>+5步</b>（還有 ${G.rescue} 次機會）</p>`:(G.t>0?'<p>進階挑戰沒有救援題，重新挑戰一次吧！</p>':'')}
+ <div class="btns">${canR?`<button class="btn yl" onclick="rescue()">答救援題</button>`:''}${h?`<button class="btn bl" onclick="useHourglassLose()">用時光沙漏 +5步（剩${h}）</button>`:''}
+ <button class="btn pk" onclick="closeOv();startLv(${G.k},${G.t},${G.i})">重新挑戰</button><button class="btn sm" onclick="closeOv();islScr(${G.k})">回島嶼</button></div>`);}
+async function rescue(){G.rescue--;closeOv();const ok=await askQ('rescue');
+ if(ok){G.moves+=5;G.over=false;G.busy=false;drawHud();hintTimer();}else lose();}
+function useHourglassLose(){S.tools.hourglass--;save();closeOv();G.moves+=5;G.over=false;G.busy=false;drawHud();SFX.sp();hintTimer();}
+
+/* ===== 道具使用 ===== */
+function drawTools(){const el=$('#tools');if(!el)return;
+ el.innerHTML=TOOLS.filter(T=>T.use!=='quiz'&&(S.tools[T.id]||0)>0).map(T=>`<button class="tool ${G.mode===T.id?'on':''}" onclick="pickTool('${T.id}')">${sv(TOOL_ART[T.id])}<em>${S.tools[T.id]}</em></button>`).join('');}
+const TIP={shovel:'點一格方塊，把它敲掉',glove:'點兩格方塊，交換位置',fan:'點一格，清除那一整橫排',bomb:'點一格，在那裡爆開',potion:'點一格，變成彩虹球'};
+async function pickTool(id){if(G.busy||G.over)return;const T=TOOLS.find(x=>x.id===id);
+ if(G.mode===id){G.mode=null;G.pick=[];drawTools();$('#tip').textContent='';syncTiles();return;}
+ if(T.use==='now'){G.busy=true;S.tools[id]--;save();drawTools();SFX.sp();
+  if(id==='hourglass'){G.moves+=5;drawHud();$('#tip').textContent='時光沙漏：多了5步！';G.busy=false;return;}
+  if(id==='wand'){const t=mostType(G.b);const cells={};G.b.g.forEach((row,r)=>row.forEach((x,c)=>{if(x&&x.t===t)cells[r*COLS+c]=[r,c];}));G.combo=0;await blast(cells,[]);await fall();await cascade(null);await afterMove();return;}
+ }
+ G.mode=id;G.pick=[];G.sel=null;drawTools();syncTiles();$('#tip').textContent=TIP[id];}
+async function toolTap(p){const id=G.mode;
+ if(id==='glove'){G.pick.push(p);syncTiles();if(G.pick.length<2)return;const a=G.pick[0],c=G.pick[1];G.pick=[];if(a[0]===c[0]&&a[1]===c[1]){syncTiles();return;}
+  G.mode=null;G.busy=true;S.tools.glove--;save();drawTools();swapCells(G.b,a,c);syncTiles();SFX.sp();await sleep(250);G.combo=0;await cascade([a,c]);await afterMove();$('#tip').textContent='';return;}
+ G.mode=null;G.busy=true;S.tools[id]--;save();drawTools();$('#tip').textContent='';SFX.sp();G.combo=0;
+ const cells={};const add=(r,c)=>{if(inB(r,c))cells[r*COLS+c]=[r,c];};
+ if(id==='shovel')add(p[0],p[1]);
+ else if(id==='fan')for(let c=0;c<COLS;c++)add(p[0],c);
+ else if(id==='bomb')for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add(p[0]+i,p[1]+j);
+ else if(id==='potion'){const x=G.b.g[p[0]][p[1]];x.sp='r';x.t=-1;x.q=false;syncTiles();await sleep(300);G.busy=false;hintTimer();return;}
+ if(id==='fan')fx('flash',{left:3,top:p[0]*CS+3,width:CS*COLS,height:CS});
+ if(id==='bomb')fx('boom',{left:(p[1]-1)*CS+3,top:(p[0]-1)*CS+3,width:CS*3,height:CS*3});
+ await blast(cells,[]);await fall();await cascade(null);await afterMove();}
+
+/* ===== 合成工坊 ===== */
+let POT=[];
+const ISL_OF=m=>m==='star'?null:ISLANDS.findIndex(I=>I.mats.includes(m));
+function matSrc(m){const k=ISL_OF(m);return k===null?'三顆星過關':ISLANDS[k].name;}
+function needOf(T){const need={};T.r.forEach(m=>need[m]=(need[m]||0)+1);return need;}
+function potPreview(){
+ if(!POT.length)return '把 2～3 個寶物放進鍋子，或直接在下面的配方按「合成」。';
+ const T=TOOLS.find(T=>sameBag(T.r,POT));
+ if(T)return `<span class="row" style="justify-content:center"><i style="width:34px;height:34px;display:block">${sv(TOOL_ART[T.id])}</i><b>會做出「${T.n}」</b></span><span style="font-size:14px">${T.d}</span>`;
+ const part=TOOLS.filter(T=>{const n=needOf(T);const c={};POT.forEach(m=>c[m]=(c[m]||0)+1);return Object.keys(c).every(m=>(n[m]||0)>=c[m]);});
+ if(part.length)return `再放寶物進去試試看！（可能是：${part.map(T=>T.n).join('、')}）`;
+ return '這樣放好像不會有反應喔，看看下面的配方。';}
+function craftScr(){G=null;const MK=Object.keys(MATS);
+ app().innerHTML=topBar('寶物合成工坊','home()')+`
+ <div class="card how"><b>合成三步驟</b>
+  <div class="steps"><div><i>${sv(MAT_ART.seed)}</i>1. 過關拿寶物</div><div><i>${ICON.pot}</i>2. 照配方放進鍋子</div><div><i>${sv(TOOL_ART.bomb)}</i>3. 關卡裡點道具使用</div></div></div>
+ <div class="sec"><i>${ICON.bag}</i>我的寶物　<small style="font-size:13px;color:#8a7a9c">點一下放進鍋子</small></div>
+ <div class="mats">${MK.map(m=>{const n=(S.mats[m]||0)-POT.filter(x=>x===m).length;return `<button class="mat ${n>0?'':'zero'}" onclick="potAdd('${m}')"><i>${sv(MAT_ART[m])}</i>${MATS[m].n}<span>${matSrc(m)}</span><em>${n}</em></button>`;}).join('')}</div>
+ <div class="pot"><div class="slots">${[0,1,2].map(i=>`<button class="slot ${POT[i]?'full':''}" onclick="potDel(${i})">${POT[i]?sv(MAT_ART[POT[i]]):''}</button>`).join('')}</div><div class="potimg" id="potimg">${ICON.pot}</div></div>
+ <div class="preview">${potPreview()}</div>
+ <div class="btns" style="margin-top:4px"><button class="btn sm" onclick="POT=[];craftScr()">清空鍋子</button><button class="btn pp" onclick="doCraft()" ${POT.length>=2?'':'disabled'}>開始合成！</button></div>
+ <div class="sec"><i>${ICON.book}</i>配方書</div>
+ <div class="recipes">${TOOLS.map(T=>{const made=S.known[T.id],need=needOf(T),ok=canMake(T);
+  return `<div class="rc2"><div class="rh"><div class="ti ${made?'':'new'}">${sv(TOOL_ART[T.id])}</div><div class="txt"><b>${T.n}</b>${made?'':'<span class="tag">還沒做過</span>'}${S.tools[T.id]?`<span class="tag own">有 ${S.tools[T.id]} 個</span>`:''}<br>${T.d}</div></div>
+  <div class="rm2">${Object.keys(need).map(m=>{const have=S.mats[m]||0,en=have>=need[m];return `<div class="mi ${en?'en':'no'}"><i>${sv(MAT_ART[m])}</i><b>${MATS[m].n}${need[m]>1?' ×'+need[m]:''}</b><small>${en?`有 ${have} 個`:`還差 ${need[m]-have} 個・${matSrc(m)}`}</small></div>`;}).join('<span class="plus">+</span>')}
+  <button class="btn sm ${ok?'yl':''}" onclick="quickCraft('${T.id}')" ${ok?'':'disabled'}>合成</button></div></div>`;}).join('')}</div>
+ <div class="card" style="margin-top:14px;font-weight:700;line-height:1.6;font-size:15px"><b>道具怎麼用？</b><br>進入關卡後，畫面最下面會出現你的道具。先點道具，再點盤面上的方塊就能使用；「時光沙漏」和「星光魔杖」點了馬上生效，「智慧眼鏡」在答題時才會出現。道具不會用掉步數喔！</div>`;}
+function potAdd(m){if(POT.length>=3)return;const n=(S.mats[m]||0)-POT.filter(x=>x===m).length;if(n<=0){ov(`<h2>${MATS[m].n}不夠了</h2><p>到「${matSrc(m)}」過關就能拿到喔！</p><div class="btns"><button class="btn yl" onclick="closeOv()">好</button></div>`);return;}POT.push(m);SFX.swap();craftScr();}
+function potDel(i){if(POT[i]){POT.splice(i,1);craftScr();}}
+function sameBag(a,b){return a.length===b.length&&a.slice().sort().join()===b.slice().sort().join();}
+function canMake(T){const need=needOf(T);return Object.keys(need).every(m=>(S.mats[m]||0)>=need[m]);}
+async function doCraft(){const T=TOOLS.find(T=>sameBag(T.r,POT));const pi=$('#potimg');if(pi)pi.classList.add('go');await sleep(900);
+ if(!T){SFX.no();ov(`<h2>咕嘟咕嘟⋯⋯</h2><p>這個組合沒有反應。<br>寶物還在，看看配方書再試一次！</p><div class="btns"><button class="btn yl" onclick="closeOv();POT=[];craftScr()">好</button></div>`);return;}
+ POT.forEach(m=>S.mats[m]--);POT=[];const isNew=!S.known[T.id];S.known[T.id]=1;S.tools[T.id]=(S.tools[T.id]||0)+1;save();SFX.craft();
+ ov(`<h2>${isNew?'第一次做出來！':'合成成功！'}</h2><div style="width:110px;height:110px;margin:6px auto;background:#fff7e0;border:3px solid ${OL};border-radius:24px;padding:10px">${sv(TOOL_ART[T.id])}</div><p><b>${T.n}</b><br>${T.d}</p><p style="font-size:15px;color:#7f4aa3;font-weight:800">在關卡最下面點它就能用！</p><div class="btns"><button class="btn pk" onclick="closeOv();craftScr()">太棒了</button></div>`);}
+function quickCraft(id){const T=TOOLS.find(x=>x.id===id);if(!canMake(T))return;POT=T.r.slice();craftScr();doCraft();}
+
+/* ===== 知識書 ===== */
+function bookScr(){G=null;
+ const missList=Object.keys(S.miss).sort((a,b)=>S.miss[b]-S.miss[a]).slice(0,12).map(key=>{const p=key.split('-').map(Number);const q=ISLANDS[p[0]].acts[p[1]].q[p[2]];return `<div class="miss">${esc(q[0])}<br><span style="color:#3f8a3a">答案：${esc(q[1][q[2]])}</span><br><small>${esc(q[3])}</small></div>`;}).join('');
+ app().innerHTML=topBar('魔法知識書','home()')+`<div class="card" style="text-align:center;font-weight:800;margin-bottom:10px">答題 ${S.stat.q} 題・答對 ${S.stat.ok} 題${S.stat.q?`（${Math.round(S.stat.ok/S.stat.q*100)}%）`:''}</div>
+ ${missList?`<div class="sec">要再記一下的題目</div>${missList}`:''}
+ <div class="kb">${ISLANDS.map((I,k)=>`<div class="sec"><i>${guardSVG(k,!!S.guard[I.id])}</i>${I.name}</div>${I.acts.map((A,a)=>{const seen=S.seenAct[I.id+'_'+a];
+  return `<div class="act" style="background:${seen?I.bg:'#fff'}"><h3>活動${a+1}　${A.name}</h3>${seen?`<ul>${A.facts.map(f=>`<li>${f}</li>`).join('')}</ul>`:`<p class="lk2">玩到這個活動的關卡，就會解鎖這一頁。</p>`}</div>`;}).join('')}`).join('')}</div>`;}
+
+/* ===== 家長區 ===== */
+function parentScr(){G=null;
+ const code='LUCYN1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ app().innerHTML=topBar('家長區','home()')+`<div class="card">
+ <h3 style="margin-top:0">學習紀錄</h3>${ISLANDS.map(I=>`<div style="font-weight:700;margin:4px 0">${I.name}：${TIERS.map((T,t)=>`${T.n} ${prog(I.id,t).filter(x=>x).length}/9`).join('・')}</div>`).join('')}
+ <p style="font-weight:700">答題 ${S.stat.q} 題，答對率 ${S.stat.q?Math.round(S.stat.ok/S.stat.q*100):0}%</p>
+ <h3>備份進度</h3><p style="font-size:14px">換手機或清除瀏覽器前，先複製備份碼存起來。</p>
+ <textarea id="bk" rows="4" readonly>${code}</textarea>
+ <div class="btns"><button class="btn sm bl" onclick="copyBk()">複製備份碼</button></div>
+ <h3>還原進度</h3><textarea id="rs" rows="3" placeholder="貼上 LUCYN1- 開頭的備份碼"></textarea>
+ <div class="btns"><button class="btn sm yl" onclick="restoreBk()">還原</button></div>
+ <h3>重新開始</h3><div class="btns"><button class="btn sm pk" onclick="resetAll()">清除全部進度</button></div></div>`;}
+function copyBk(){const t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}ov(`<h2>已複製</h2><div class="btns"><button class="btn yl" onclick="closeOv()">好</button></div>`);}
+function restoreBk(){const v=$('#rs').value.trim();try{if(!v.startsWith('LUCYN1-'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));S=o;load2();save();ov(`<h2>還原成功！</h2><div class="btns"><button class="btn yl" onclick="closeOv();home()">好</button></div>`);}catch(e){ov(`<h2>備份碼不正確</h2><div class="btns"><button class="btn yl" onclick="closeOv()">好</button></div>`);}}
+function load2(){const d=defS();for(const k in d)if(S[k]===undefined)S[k]=d[k];}
+function resetAll(){ov(`<h2>確定要清除？</h2><p>所有星星、寶物和道具都會不見，不能復原。</p><div class="btns"><button class="btn sm" onclick="closeOv()">取消</button><button class="btn pk" onclick="S=defS();save();closeOv();home()">確定清除</button></div>`);}
+
+window.addEventListener('resize',()=>{if(G&&$('#board')&&!G.busy){drawGame();}});
+load();home();
+
+</script></body></html>

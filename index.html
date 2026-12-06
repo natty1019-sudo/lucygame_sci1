@@ -188,6 +188,19 @@ textarea{width:100%;font-size:13px;border:2px solid #4a3b5c;border-radius:12px;p
 .mi.no{background:#fff0f4}.mi.no small{color:#d0405a}
 .plus{font-weight:900;font-size:18px}
 .preview span.row{display:flex;gap:6px}
+
+.welisl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
+.welisl i{display:block}
+.wel p{font-size:17px;line-height:1.65;font-weight:700;margin:6px 0;text-align:center}
+.wel b{color:#7f4aa3}
+.welpts{display:flex;gap:6px;margin:10px 0}
+.welpts div{flex:1;background:#f7f1fc;border-radius:14px;padding:8px 4px;font-size:13px;font-weight:800;text-align:center;line-height:1.4}
+.welpts i{display:block;width:38px;height:38px;margin:0 auto 4px}
+
+.silo{display:block;position:relative;width:150px;height:150px;margin:8px auto 4px;border-radius:50%;border:3px dashed #b9a2d6;background:radial-gradient(circle,#fff 0,#f3e9fb 70%);animation:bob 1.6s ease-in-out infinite}
+.silo .sh{position:absolute;inset:14px;filter:brightness(0) opacity(.16)}
+.silo .qm{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:52px;font-weight:900;color:#fff;text-shadow:0 0 0 #7f4aa3,2px 2px 0 #b99cf2,-2px -2px 0 #b99cf2,2px -2px 0 #b99cf2,-2px 2px 0 #b99cf2}
+.silot{text-align:center;font-size:19px;font-weight:900;color:#7f4aa3;margin-bottom:12px;cursor:pointer}
 </style></head><body><div id="app"></div><script>
 /* ===== 康軒三上自然 題庫與知識卡 ===== */
 // 題目格式：[題目, [選項...], 正確索引, 解說]；是非題選項為 ['對','錯']
@@ -810,9 +823,9 @@ function muteIcon(){return sv(`<path d="M8 18h8l10-8v28l-10-8H8z" fill="#ffe14a"
 function toggleMute(){S.mute=!S.mute;save();const m=$('#mut');if(m)m.innerHTML=muteIcon();}
 
 /* ===== 首頁 ===== */
-function home(){G=null;if(!S.pet){petScr(true);return;}app().innerHTML=`
+function home(){G=null;if(!S.pet){welcome();return;}app().innerHTML=`
  <div class="top"><span style="flex:1"></span><button class="ib" onclick="toggleMute()" id="mut">${muteIcon()}</button></div>
- <div class="title"><h1>自然魔法消消樂</h1><p>康軒三上自然・Lucy 的魔法冒險</p></div>
+ <div class="title"><h1>自然魔法消消樂</h1><p>康軒三上自然・魔法群島大冒險</p></div>
  <div class="guide" onclick="petScr()">${guideSVG('happy')}</div><div class="petname" onclick="petScr()">${esc(S.pet.name)}<small>換夥伴／改名字</small></div>
  <div class="homebtns">
   <button class="btn pk" onclick="mapScr()"><i>${ICON.star(true)}</i>開始冒險</button>
@@ -840,10 +853,23 @@ function tutDraw(){const T=TUT[tutI];const last=tutI===TUT.length-1;
  <div class="btns">${tutI>0?`<button class="btn sm" onclick="tutI--;tutDraw()">上一頁</button>`:''}<button class="btn ${last?'pk':'yl'}" onclick="${last?'S.tut=true;save();closeOv()':'tutI++;tutDraw()'}">${last?'出發冒險！':'下一頁'}</button></div>`;
  if(o&&o.querySelector('.tut'))o.querySelector('.box').innerHTML=html;else ov(html);}
 
+/* ===== 第一次進入：遊戲介紹 ===== */
+function welcome(){app().innerHTML=`
+ <div class="top"><span style="flex:1"></span><button class="ib" onclick="toggleMute()" id="mut">${muteIcon()}</button></div>
+ <div class="title"><h1>自然魔法消消樂</h1><p>康軒三上自然・魔法群島大冒險</p></div>
+ <button class="silo" onclick="petScr(true)"><span class="sh">${petSVG(PETS[Math.floor(Math.random()*PETS.length)].id)}</span><span class="qm">?</span></button>
+ <div class="silot" onclick="petScr(true)">選一個夥伴，開始冒險吧！</div>
+ <div class="card wel">
+  <p>魔法群島被灰灰的<b>迷霧</b>包圍了！</p>
+  <p>玩<b>消除遊戲</b>趕走迷霧，遇到<b>問號方塊</b>就回答自然題目，用學到的知識變出更強的魔法。</p>
+  <div class="welpts"><div><i>${tileSVG(0,2)}</i>4 座島嶼<br>36 個關卡</div><div><i>${ICON.q}</i>160 題<br>自然小問題</div><div><i>${ICON.pot}</i>收集寶物<br>合成道具</div></div>
+ </div>
+ <div class="btns"><button class="btn pk" style="font-size:22px;padding:12px 30px" onclick="petScr(true)">選夥伴</button></div>`;}
+
 /* ===== 選夥伴 ===== */
 let petSel=null;
 function petScr(first){G=null;petSel=S.pet?S.pet.id:null;
- app().innerHTML=(first?`<div class="title"><h1 style="font-size:26px">選一個魔法夥伴</h1><p>牠會陪你一起冒險喔！</p></div>`:topBar('我的魔法夥伴','home()'))+`
+ app().innerHTML=(first?`<div class="top"><button class="ib" onclick="welcome()">${ICON.back}</button><h2>選一個魔法夥伴</h2><span style="width:42px"></span></div><p style="text-align:center;margin:-4px 0 10px;font-weight:700;color:#9b7fb5">牠會陪你闖關，還會幫你加油喔！</p>`:topBar('我的魔法夥伴','home()'))+`
  <div class="pets">${PETS.map(P=>`<button class="pet ${petSel===P.id?'on':''}" onclick="petPick('${P.id}')" style="background:${P.c}"><i>${petSVG(P.id,petSel===P.id?'happy':'')}</i><b>${P.n}</b><small>${P.d}</small></button>`).join('')}</div>
  <div class="card" style="margin-top:12px;text-align:center" id="nameBox">${petSel?nameBoxHTML(first):'<b>點一隻你喜歡的夥伴</b>'}</div>`;}
 function nameBoxHTML(first){const P=PETS.find(p=>p.id===petSel);const cur=S.pet&&S.pet.id===petSel?S.pet.name:P.def;
@@ -1126,18 +1152,18 @@ function bookScr(){G=null;
 
 /* ===== 家長區 ===== */
 function parentScr(){G=null;
- const code='LUCYN1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ const code='SCI1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
  app().innerHTML=topBar('家長區','home()')+`<div class="card">
  <h3 style="margin-top:0">學習紀錄</h3>${ISLANDS.map(I=>`<div style="font-weight:700;margin:4px 0">${I.name}：${TIERS.map((T,t)=>`${T.n} ${prog(I.id,t).filter(x=>x).length}/9`).join('・')}</div>`).join('')}
  <p style="font-weight:700">答題 ${S.stat.q} 題，答對率 ${S.stat.q?Math.round(S.stat.ok/S.stat.q*100):0}%</p>
  <h3>備份進度</h3><p style="font-size:14px">換手機或清除瀏覽器前，先複製備份碼存起來。</p>
  <textarea id="bk" rows="4" readonly>${code}</textarea>
  <div class="btns"><button class="btn sm bl" onclick="copyBk()">複製備份碼</button></div>
- <h3>還原進度</h3><textarea id="rs" rows="3" placeholder="貼上 LUCYN1- 開頭的備份碼"></textarea>
+ <h3>還原進度</h3><textarea id="rs" rows="3" placeholder="貼上 SCI1- 開頭的備份碼"></textarea>
  <div class="btns"><button class="btn sm yl" onclick="restoreBk()">還原</button></div>
  <h3>重新開始</h3><div class="btns"><button class="btn sm pk" onclick="resetAll()">清除全部進度</button></div></div>`;}
 function copyBk(){const t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}ov(`<h2>已複製</h2><div class="btns"><button class="btn yl" onclick="closeOv()">好</button></div>`);}
-function restoreBk(){const v=$('#rs').value.trim();try{if(!v.startsWith('LUCYN1-'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));S=o;load2();save();ov(`<h2>還原成功！</h2><div class="btns"><button class="btn yl" onclick="closeOv();home()">好</button></div>`);}catch(e){ov(`<h2>備份碼不正確</h2><div class="btns"><button class="btn yl" onclick="closeOv()">好</button></div>`);}}
+function restoreBk(){const v=$('#rs').value.trim();try{const m=v.match(/^(SCI1-|LUCYN1-)(.*)$/);if(!m)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(m[2]))));S=o;load2();save();ov(`<h2>還原成功！</h2><div class="btns"><button class="btn yl" onclick="closeOv();home()">好</button></div>`);}catch(e){ov(`<h2>備份碼不正確</h2><div class="btns"><button class="btn yl" onclick="closeOv()">好</button></div>`);}}
 function load2(){const d=defS();for(const k in d)if(S[k]===undefined)S[k]=d[k];}
 function resetAll(){ov(`<h2>確定要清除？</h2><p>所有星星、寶物和道具都會不見，不能復原。</p><div class="btns"><button class="btn sm" onclick="closeOv()">取消</button><button class="btn pk" onclick="S=defS();save();closeOv();home()">確定清除</button></div>`);}
 
